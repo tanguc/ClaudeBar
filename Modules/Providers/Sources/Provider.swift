@@ -415,11 +415,14 @@ public final class Provider {
     }
 
     /// The usage with what the login's companions add: each companion that
-    /// finds a key for this login runs beside the answer, and its quotas come
-    /// after the answer's own. One that fails is logged and left out, so the
-    /// login's own usage and health stay as the answer left them.
+    /// finds a key for this login, and a value for every account setting it
+    /// uses, runs beside the answer, and its quotas come after the answer's
+    /// own. One that fails is logged and left out, so the login's own usage
+    /// and health stay as the answer left them.
     private func addingCompanions(to usage: UsageSnapshot, for account: Account) async -> UsageSnapshot {
-        let companions = dataSources(for: account).filter { $0.definition.companion && $0.hasKey }
+        let companions = dataSources(for: account).filter {
+            $0.definition.companion && $0.hasKey && hasAccountSettings(of: $0.kind, for: account)
+        }
         guard !companions.isEmpty else { return usage }
         let login = account.id
         let added = await withTaskGroup(of: (Int, [UsageQuota]).self) { group in
@@ -442,6 +445,14 @@ public final class Provider {
             loginMethod: usage.loginMethod, accountTier: usage.accountTier, costUsage: usage.costUsage,
             dailyUsageReport: usage.dailyUsageReport, extensionMetrics: usage.extensionMetrics
         )
+    }
+
+    /// Whether the login has a value for every account setting a data source
+    /// uses — a companion this login was never set up for stays quiet.
+    private func hasAccountSettings(of kind: String, for account: Account) -> Bool {
+        definition.accountSettings.filter { $0.dataSources.contains(kind) }.allSatisfy {
+            !(configuration.value(of: $0, for: account) ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
     }
 
     /// An added login is checked by being added; the default login once an

@@ -23,9 +23,9 @@ Each mode falls back to the other when it fails. In API mode, **CLI fallback** (
 
 ## API credits
 
-A Max, Ultra or Team plan pays a monthly API credit into the Claude Console organization it's linked to. Give a login that organization's **Admin API key** (`sk-ant-admin...`) and its page gets an **API credits** card next to its limits: what's left of the credit this cycle, from the organization's spend on the products the credit covers. Claude Code spend on that organization's API keys isn't covered and shows in the card's text as paid from the balance. How the figure is worked out: [Claude API credits](../claude-api/README.md).
+A Max, Ultra or Team plan pays a monthly API credit into the Claude Console organization it's linked to. When you run a [CLIProxyAPI](https://github.com/tanguc/CLIProxyAPI) gateway with its `claude-console` accounts set up, a login can show that credit next to its limits: an **API credits** card with what's left, of how much, and when it expires, as the Console itself reports it. Nothing is estimated.
 
-Each login has its own key, **plan renewal day** (default the 1st) and **monthly credit** (default $200): the default login uses the provider's own values, an added login keeps its own. The key lives in ClaudeBar's credentials file like every other key, never in its settings. A login without a key shows no card, and a failed read leaves the rest of its page as it was. The card is refreshed with the login, at most every 10 minutes.
+Give the login its **Claude Console account**: the `name` of its `claude-console` entry in the gateway's config. The gateway address (**CLIProxyAPI gateway**, default `http://127.0.0.1:8317`) and the **gateway key file** (a JSON file with the gateway's client key at `$.api_key`, default `~/.config/claudebar/cliproxy.json`) are shared by every login. A login with no Console account makes no request and shows no card, and a failed read leaves the rest of its page as it was. The card is refreshed with the login, at most every 5 minutes.
 
 ## CLI location
 

@@ -69,15 +69,39 @@ struct CompanionTests {
     }
 
     @Test
-    func `should give each Claude login its plan's API credit, from its own admin key, beside its limits`() throws {
+    func `should leave out a companion whose account setting the login has no value for`() async throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try write("plan.json", #"{"quotas":[{"type":"weekly","percentRemaining":62}]}"#)
+        try write("credit.json", #"{"quotas":[{"type":"credit","percentRemaining":90}]}"#)
+        let json = """
+        {"profile":{"id":"ext-acme","name":"Acme","links":{}},
+         "settings":[{"id":"creditFile","label":"Credit file","scope":"account","for":["credit"]}],
+         "dataSources":[
+          {"kind":"plan","fetch":{"file":{"path":"\(folder.path)/plan.json"}},"mapping":{"usage":{}}},
+          {"kind":"credit","companion":true,"fetch":{"file":{"path":"{{setting.creditFile}}"}},"mapping":{"usage":{}}}],
+         "defaultDataSource":"plan"}
+        """
+        let settings = InMemoryProviderSettings()
+        let acme = ProviderFactory.make(try ProviderDefinition.parse(Data(json.utf8), origin: .extension), settings: settings)
+
+        let without = try await acme.refreshPlain()
+        try acme.configuration.set("creditFile", to: "\(folder.path)/credit.json")
+        let with = try await acme.refreshPlain()
+
+        #expect(without.quotas.map(\.quotaType) == [.weekly])
+        #expect(with.quotas.map(\.quotaType) == [.weekly, .timeLimit("credit")])
+    }
+
+    @Test
+    func `should give each Claude login its plan's API credit, from the gateway, beside its limits`() throws {
         let claude = try ProviderFactory.builtIn("claude")
 
         let credits = try #require(claude.dataSource("apiCredits"))
 
         #expect(credits.companion)
-        #expect(credits.credential == .setting("adminKey"))
-        #expect(claude.settings.filter { $0.scope == .account }.map(\.id) == ["adminKey", "billingDay", "monthlyCredit"])
+        #expect(claude.settings.filter { $0.scope == .account }.map(\.id) == ["consoleAccount"])
         #expect(claude.defaultDataSource == "cli")
+        #expect(claude.accounts?.ways.contains(.form) == false)
     }
 
     @Test
