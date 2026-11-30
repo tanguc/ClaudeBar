@@ -44,7 +44,7 @@ final class NotchWindowController {
 
         let window = NotchWindow(contentRect: NSRect(origin: .zero, size: Self.canvasSize))
         let hostingView = NotchHostingView(
-            rootView: AnyView(NotchRootView(state: state))
+            rootView: AnyView(NotchRootView(state: state).noMotion())
         )
         window.contentView = hostingView
 
