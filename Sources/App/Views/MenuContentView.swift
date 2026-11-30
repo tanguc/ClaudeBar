@@ -945,9 +945,12 @@ struct MenuContentView: View {
         .background(RoundedRectangle(cornerRadius: 10).fill(theme.glassBackground.opacity(0.4)))
     }
 
-    // fork: the chip picked last, or the first unpaused login
+    // fork: the chip picked last, else the login the menu bar shows, else the first unpaused one
     private func focusedAccount(_ tab: ProductTab) -> Account? {
-        tab.unpaused.first { $0.id == focusedAccountIds[tab.id] } ?? tab.unpaused.first
+        let menuBarId = monitor.lineupId(for: settings.menuBarPercentageProviderId)
+        return tab.unpaused.first { $0.id == focusedAccountIds[tab.id] }
+            ?? tab.unpaused.first { $0.id == menuBarId }
+            ?? tab.unpaused.first
     }
 
     // fork: one full-width row per login, stacked, instead of a scrolling chip row
@@ -961,6 +964,8 @@ struct MenuContentView: View {
                 HStack(spacing: 4) {
                     Button {
                         focusedAccountIds[tab.id] = account.id
+                        // fork: the menu bar follows the login picked last
+                        settings.menuBarPercentageProviderId = account.id
                     } label: {
                         HStack(spacing: 8) {
                             if tab.provider.inUse?.isInUse(account) == true { InUseBadge() }
