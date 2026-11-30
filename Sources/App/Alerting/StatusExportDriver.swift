@@ -124,7 +124,7 @@ public final class StatusExportDriver {
         }
 
         let label = monitor.menuBarLabel(
-            providerId: settings.menuBarPercentageProviderId,
+            providerId: monitor.lineupId(for: settings.menuBarPercentageProviderId),
             primaryQuotaKey: settings.menuBarPercentageQuotaKey,
             secondaryQuotaKey: settings.menuBarSecondaryQuotaKey,
             showPercentage: settings.menuBarPercentageEnabled,

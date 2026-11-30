@@ -153,4 +153,17 @@ struct PausedLoginsTests {
         #expect(monitor.lineup.isEmpty)
         #expect(product.defaultAccount.snapshot?.capturedAt == seen)
     }
+
+    // MARK: - Menu bar id (fork)
+
+    @Test
+    func `should let a product's first running login stand in when its plain login is paused`() throws {
+        let (monitor, codex, _) = try twoLogins()
+        #expect(monitor.lineupId(for: "codex") == "codex")
+        monitor.pause(codex.defaultAccount)
+        #expect(monitor.lineupId(for: "codex") == "codex.work")
+        #expect(monitor.lineupId(for: "codex.work") == "codex.work")
+        #expect(monitor.lineupId(for: "nothing") == "nothing")
+    }
+
 }

@@ -131,6 +131,15 @@ public final class QuotaMonitor {
     /// The login with the given lineup id (`claude`, `codex.<acct>`).
     public func login(id: String) -> Account? { providers.login(id: id) }
 
+    /// The lineup id a stored id stands for. A product id such as `claude`
+    /// names its plain login; when that login is off (fork: every login has
+    /// its own folder), the product's first enabled login stands in, so the
+    /// menu bar and status export do not go blank.
+    public func lineupId(for id: String) -> String {
+        if lineup.contains(where: { $0.id == id }) { return id }
+        return lineup.first { $0.providerId == id }?.id ?? id
+    }
+
     /// A login's product — found through the root, by the id the login names
     /// (TARGET §2.1). Ask it anything product-level about the login.
     public func product(of login: Account) -> Provider? { providers.provider(of: login) }

@@ -221,10 +221,10 @@ final class StatusItemLabelDriver {
 
     private func currentLabelContent() -> LabelContent {
         let primaryQuotaKey = settings.menuBarPercentageQuotaKey.isEmpty
-            ? (monitor.login(id: settings.menuBarPercentageProviderId).flatMap { monitor.usage(of: $0) }?.quotas.first?.quotaType.quotaKey ?? "session")
+            ? (monitor.login(id: menuBarProviderId).flatMap { monitor.usage(of: $0) }?.quotas.first?.quotaType.quotaKey ?? "session")
             : settings.menuBarPercentageQuotaKey
         let freshLabel = monitor.menuBarLabel(
-            providerId: settings.menuBarPercentageProviderId,
+            providerId: menuBarProviderId,
             primaryQuotaKey: primaryQuotaKey,
             secondaryQuotaKey: settings.menuBarSecondaryQuotaKey,
             showPercentage: settings.menuBarPercentageEnabled,
@@ -232,7 +232,7 @@ final class StatusItemLabelDriver {
             mode: settings.usageDisplayMode
         )
 
-        let selection = [settings.menuBarPercentageProviderId,
+        let selection = [menuBarProviderId,
                          settings.menuBarPercentageQuotaKey, settings.menuBarSecondaryQuotaKey,
                          String(settings.menuBarPercentageEnabled), String(settings.menuBarDurationEnabled),
                          settings.usageDisplayMode.rawValue]
@@ -248,9 +248,9 @@ final class StatusItemLabelDriver {
         )
         let hasCountdownColon = ([label].compactMap { $0 } + additionalLabels.map(\.label))
             .contains { !CountdownColon.ranges(in: $0.text).isEmpty }
-        let primaryProvider = monitor.lineup.first { $0.id == settings.menuBarPercentageProviderId }
+        let primaryProvider = monitor.lineup.first { $0.id == menuBarProviderId }
         let showsQuota = settings.menuBarPercentageEnabled || settings.menuBarDurationEnabled
-        let shownIds = [settings.menuBarPercentageProviderId] + additionalLabels.map(\.providerId)
+        let shownIds = [menuBarProviderId] + additionalLabels.map(\.providerId)
         let accountNames = MenuBarAccountName.names(Dictionary(uniqueKeysWithValues: Set(shownIds).compactMap { id in
             monitor.login(id: id)
                 .flatMap { monitor.product(of: $0)?.accounts.hasSeveral == true ? (id, settings.shown($0.displayName)) : nil }
@@ -258,7 +258,7 @@ final class StatusItemLabelDriver {
         let primaryProviderName = Self.showsPrimaryLogo(
             showsQuota: showsQuota,
             hasOtherReadouts: !additionalLabels.isEmpty,
-            hasAccountName: accountNames[settings.menuBarPercentageProviderId] != nil,
+            hasAccountName: accountNames[menuBarProviderId] != nil,
             logoAlways: settings.menuBarProviderLogoEnabled
         ) ? primaryProvider.map { settings.shown(monitor.lineupName(of: $0)) } : nil
 
@@ -269,7 +269,7 @@ final class StatusItemLabelDriver {
         return LabelContent(
             label: label,
             additionalLabels: additionalLabels,
-            primaryProviderId: primaryProviderName == nil ? nil : settings.menuBarPercentageProviderId,
+            primaryProviderId: primaryProviderName == nil ? nil : menuBarProviderId,
             primaryProviderName: primaryProviderName,
             // Hidden labels still keep the icon: the full names decide that above.
             accountNames: settings.menuBarAccountLabelsEnabled ? accountNames : [:],
@@ -282,8 +282,8 @@ final class StatusItemLabelDriver {
             isDarkAppearance: isDarkAppearance,
             nativeMenuBarIconsEnabled: settings.nativeMenuBarIconsEnabled,
             colonVisible: hasCountdownColon ? blinkPhase : true,
-            primaryIsResting: resting.contains(settings.menuBarPercentageProviderId),
-            restingIds: resting.subtracting([settings.menuBarPercentageProviderId])
+            primaryIsResting: resting.contains(menuBarProviderId),
+            restingIds: resting.subtracting([menuBarProviderId])
         )
     }
 
@@ -304,7 +304,7 @@ final class StatusItemLabelDriver {
     private func lastKnownLabel(whenFreshIsMissing freshLabel: MenuBarLabel?) -> MenuBarLabel? {
         guard freshLabel == nil, let previous = lastContent?.label else { return nil }
         let providerHasSnapshot = monitor.lineup.contains {
-            $0.id == settings.menuBarPercentageProviderId && $0.snapshot != nil
+            $0.id == menuBarProviderId && $0.snapshot != nil
         }
         return providerHasSnapshot ? previous : nil
     }
@@ -840,11 +840,17 @@ final class StatusItemLabelDriver {
     /// fresh, so narrow the periodic refresh to the selected + configured
     /// menu-bar provider when a menu-bar readout is on; otherwise just the
     /// selected provider. Disabled providers are dropped (issue #67).
+    /// The lineup id the menu bar follows. A product id such as `claude` names
+    /// its plain login; when that login is off (fork: every login has its own
+    /// folder), the product's first enabled login stands in, so the readout
+    /// does not go blank.
+    private var menuBarProviderId: String { monitor.lineupId(for: settings.menuBarPercentageProviderId) }
+
     private var backgroundRefreshProviderIds: [String]? {
         guard settings.menuBarPercentageEnabled || settings.menuBarDurationEnabled else { return nil }
         let enabledProviderIds = Set(monitor.lineup.map(\.id))
         var seen = Set<String>()
-        return ([monitor.selectedProviderId, settings.menuBarPercentageProviderId]
+        return ([monitor.lineupId(for: monitor.selectedProviderId), menuBarProviderId]
             + settings.menuBarAdditionalProviderIds)
             .filter { enabledProviderIds.contains($0) && seen.insert($0).inserted }
     }
