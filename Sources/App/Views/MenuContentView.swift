@@ -812,7 +812,7 @@ struct MenuContentView: View {
             if tab.unpaused.isEmpty {
                 allPausedNotice(tab)
             }
-            if !tab.paused.isEmpty {
+            if !listedPaused(tab).isEmpty {
                 pausedGroup(tab)
             }
             if let cause = monitor.cause(of: tab.provider) {
@@ -856,11 +856,18 @@ struct MenuContentView: View {
                 .popoverFont(9, weight: .semibold)
                 .foregroundStyle(theme.textTertiary)
                 .padding(.horizontal, 4)
-            ForEach(tab.paused, id: \.id) { account in
+            ForEach(listedPaused(tab), id: \.id) { account in
                 pausedRow(account)
                     .contextMenu { accountMenuFor(account) }
             }
         }
+    }
+
+    // fork: a switched-off plain login is not listed when the product has added logins,
+    // they already cover the same account (turn it back on in Settings)
+    private func listedPaused(_ tab: ProductTab) -> [Account] {
+        let hasAdded = tab.logins.contains { !$0.isDefault }
+        return tab.paused.filter { !($0.isDefault && hasAdded) }
     }
 
     private func pausedRow(_ account: Account) -> some View {
