@@ -977,6 +977,16 @@ struct MenuContentView: View {
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                             Spacer(minLength: 0)
+                            // fork: when the login's weekly quota resets, so the next expiry reads at a glance
+                            if let weekly = monitor.usage(of: account)?.quota(for: .weekly),
+                               let clock = weekly.resetClock() {
+                                Text(clock)
+                                    .popoverFont(10)
+                                    .monospacedDigit()
+                                    .lineLimit(1)
+                                    .foregroundStyle(theme.textTertiary)
+                                    .help("Weekly \(weekly.resetTimestampDescription ?? "reset") - \(clock)")
+                            }
                         }
                         .contentShape(Rectangle())
                     }
