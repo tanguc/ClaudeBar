@@ -24,7 +24,7 @@ struct CopilotDefinitionTests {
 
     /// Copilot with its old card's settings where it kept them.
     private func make(mode: String? = nil, body: String? = nil, status: Int = 200, username: String? = "octocat",
-                      plan: String? = nil, manual: String? = nil, envVar: String? = nil, tokenFile: String? = nil,
+                      plan: String? = nil, manual: String? = nil, envVar: String? = nil, tokenFile: String? = nil, apiHost: String? = nil,
                       vault: MemoryVault = MemoryVault(["copilot.token": "saved"]), environment: [String: String] = [:],
                       ghLogin: String? = nil, refuse: Set<String> = [], seen: Seen = Seen()) throws -> Provider {
         let network = MockNetworkClient()
@@ -45,6 +45,7 @@ struct CopilotDefinitionTests {
         settings.setValue(manual, "manualUsage", forProvider: "copilot")
         settings.setValue(envVar, "authEnvVar", forProvider: "copilot")
         settings.setValue(tokenFile, "tokenFile", forProvider: "copilot")
+        settings.setValue(apiHost, "apiHost", forProvider: "copilot")
         let definition = try ProviderFactory.builtIn("copilot")
         return Provider(definition: definition, settings: settings, accounts: settings.accounts(forProvider: "copilot"), makeDataSource: { source, login in
             DataSources.make(source, providerId: definition.id, cliExecutor: MockCLIExecutor(), network: network,
@@ -203,6 +204,26 @@ struct CopilotDefinitionTests {
         let snapshot = try await make(mode: "copilotAPI", body: body).refreshPlain()
         #expect(snapshot.quotas.isEmpty)
         #expect(snapshot.extensionMetrics?.map(\.value) == ["6,326 AI credits used, no cap, resets 1 Dec"])
+    }
+
+    @Test func `should read a GHE.com tenant's Copilot API from its own API host`() async throws {
+        let seen = Seen()
+        _ = try await make(mode: "copilotAPI", apiHost: "api.acme.ghe.com", seen: seen).refreshPlain()
+        #expect(seen.url == "https://api.acme.ghe.com/copilot_internal/user")
+    }
+
+    @Test(arguments: ["evil.example", "api.acme.ghe.com.evil.example", "api.github.com.evil.example", "api.acme.ghe.com/x"])
+    func `should never send the token to a host that is not a GitHub API`(_ host: String) async throws {
+        let seen = Seen()
+        _ = try? await make(mode: "copilotAPI", apiHost: host, seen: seen).refreshPlain()
+        #expect(seen.url == nil)
+    }
+
+    @Test func `should say an uncapped seat has used nothing yet`() async throws {
+        let body = #"{"copilot_plan":"business","quota_reset_date_utc":"2027-01-01T00:00:00.000Z","quota_snapshots":{"premium_interactions":{"unlimited":true,"credits_used":0}}}"#
+        let snapshot = try await make(mode: "copilotAPI", body: body).refreshPlain()
+        #expect(snapshot.quotas.isEmpty)
+        #expect(snapshot.extensionMetrics?.map(\.value) == ["0 AI credits used, no cap, resets 1 Jan"])
     }
 
     @Test func `should read the Copilot API with the token in the newest file the token file setting matches`() async throws {

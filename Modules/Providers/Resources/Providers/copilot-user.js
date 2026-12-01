@@ -9,7 +9,8 @@ function read(response) {
     if (premium.unlimited === true) {
         // An uncapped seat (business, billed per token) still counts what was spent: a note, no bar.
         const used = Number(premium.credits_used);
-        if (!Number.isFinite(used) || used <= 0) return {quotas: [], plan, account};
+        // zero is shown too: an uncapped seat with nothing spent yet still says so
+        if (!Number.isFinite(used) || used < 0) return {quotas: [], plan, account};
         const reset = resetDay(json.quota_reset_date_utc || json.quota_reset_date);
         const text = String(Math.round(used)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' AI credits used, no cap' + (reset ? ', resets ' + reset : '');
         return {quotas: [], notes: [{group: 'Monthly', label: 'AI credits', text}], plan, account};
