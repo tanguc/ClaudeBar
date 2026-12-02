@@ -8,12 +8,29 @@ import Sparkle
 
 /// The main menu content view with adaptive theme support via AppThemeProvider.
 /// Uses the pluggable theme system for consistent styling across all themes.
-/// fork: column widths of the accounts table, shared by its header and rows.
+/// fork: the accounts table's columns. Each column is as wide as its widest
+/// cell, header included, at the person's text size: nothing truncates.
 private enum AccountTable {
-    static let session: CGFloat = 50
-    static let week: CGFloat = 44
-    static let reset: CGFloat = 62
+    static let session = 0, week = 1, reset = 2
     static let bar: CGFloat = 54
+}
+
+private struct AccountColumnWidths: PreferenceKey {
+    static let defaultValue: [Int: CGFloat] = [:]
+    static func reduce(value: inout [Int: CGFloat], nextValue: () -> [Int: CGFloat]) {
+        value.merge(nextValue()) { max($0, $1) }
+    }
+}
+
+private extension View {
+    /// Reports this cell's natural width for `column`, then takes the column's width.
+    func accountColumn(_ column: Int, _ widths: [Int: CGFloat]) -> some View {
+        fixedSize()
+            .background(GeometryReader { proxy in
+                Color.clear.preference(key: AccountColumnWidths.self, value: [column: proxy.size.width])
+            })
+            .frame(width: widths[column], alignment: .trailing)
+    }
 }
 
 struct MenuContentView: View {
@@ -47,6 +64,8 @@ struct MenuContentView: View {
     /// The Claude Code card's height with its padding, taken off the
     /// scroll region's cap so the action bar stays on screen.
     @State private var sessionCardHeight: CGFloat = 0
+    /// fork: the accounts table's measured column widths.
+    @State private var accountColumnWidths: [Int: CGFloat] = [:]
 
     /// How many times the popover has opened. The window-style dropdown keeps
     /// this view alive between opens, so the scroll view would keep its offset;
@@ -974,10 +993,10 @@ struct MenuContentView: View {
             HStack(spacing: 8) {
                 Text("ACCOUNTS")
                 Spacer(minLength: 0)
-                if showsSession { Text("5H LEFT").frame(width: AccountTable.session, alignment: .trailing) }
+                if showsSession { Text("5H LEFT").accountColumn(AccountTable.session, accountColumnWidths) }
                 if showsWeek {
-                    Text("WEEK LEFT").frame(width: AccountTable.week, alignment: .trailing)
-                    Text("RESETS").frame(width: AccountTable.reset, alignment: .trailing)
+                    Text("WEEK LEFT").accountColumn(AccountTable.week, accountColumnWidths)
+                    Text("RESETS").accountColumn(AccountTable.reset, accountColumnWidths)
                 }
             }
             .popoverFont(9, weight: .semibold)
@@ -988,6 +1007,7 @@ struct MenuContentView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onPreferenceChange(AccountColumnWidths.self) { accountColumnWidths = $0 }
     }
 
     private func accountRow(_ account: Account, in tab: ProductTab, showsSession: Bool, showsWeek: Bool) -> some View {
@@ -1008,12 +1028,12 @@ struct MenuContentView: View {
                         .frame(width: 7, height: 7)
                     Text(name)
                         .lineLimit(1)
-                        .truncationMode(.middle)
-                    Spacer(minLength: 0)
-                    if showsSession { sessionCell(usage).frame(width: AccountTable.session, alignment: .trailing) }
+                        .fixedSize()
+                    Spacer(minLength: 4)
+                    if showsSession { sessionCell(usage).accountColumn(AccountTable.session, accountColumnWidths) }
                     if showsWeek {
-                        weekCell(usage).frame(width: AccountTable.week, alignment: .trailing)
-                        resetCell(usage).frame(width: AccountTable.reset, alignment: .trailing)
+                        weekCell(usage).accountColumn(AccountTable.week, accountColumnWidths)
+                        resetCell(usage).accountColumn(AccountTable.reset, accountColumnWidths)
                     }
                 }
                 .contentShape(Rectangle())
@@ -2098,13 +2118,14 @@ struct WrappedStatCard: View {
                         resetFooter(compactBadge: true) { clockedResetLine(timeOnly) }
                     }
                 } else if let resetsAt = quota.resetsAt, let left = quota.timeUntilReset, left > 0 {
-                    // fork: the clock on the left, never cut; the countdown on the right
-                    HStack(spacing: 4) {
-                        (Text("Resets ") + Text(QuotaCardText.resetDay(resetsAt)).bold().foregroundColor(theme.textSecondary))
-                            .lineLimit(1)
-                        Spacer(minLength: 4)
-                        Text("in " + QuotaCardText.countdown(left))
-                            .lineLimit(1)
+                    // fork: the clock on the left, the countdown on the right; on
+                    // a card too narrow for both, one under the other. Never cut.
+                    let clock = (Text("Resets ") + Text(QuotaCardText.resetDay(resetsAt)).bold().foregroundColor(theme.textSecondary))
+                        .fixedSize()
+                    let countdown = Text("in " + QuotaCardText.countdown(left)).fixedSize()
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) { clock; Spacer(minLength: 4); countdown }
+                        VStack(alignment: .leading, spacing: 1) { clock; countdown }
                     }
                     .popoverFont(9, weight: .medium)
                     .monospacedDigit()
