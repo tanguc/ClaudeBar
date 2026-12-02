@@ -14,6 +14,8 @@ public struct ExtensionMetric: Sendable, Equatable, Codable {
     public let color: String?
     public let delta: MetricDelta?
     public let progress: Double?
+    /// A muted line under the value: "No cap · resets 1 Jan". Absent from older payloads.
+    public let caption: String?
 
     /// Section this metric belongs to when produced by an aggregating
     /// provider (e.g. Oh My Pi account rows). nil for extension-script
@@ -29,6 +31,7 @@ public struct ExtensionMetric: Sendable, Equatable, Codable {
         color: String? = nil,
         delta: MetricDelta? = nil,
         progress: Double? = nil,
+        caption: String? = nil,
         group: String? = nil
     ) {
         self.label = label
@@ -38,6 +41,7 @@ public struct ExtensionMetric: Sendable, Equatable, Codable {
         self.color = color
         self.delta = delta
         self.progress = progress
+        self.caption = caption
         self.group = group
     }
 }

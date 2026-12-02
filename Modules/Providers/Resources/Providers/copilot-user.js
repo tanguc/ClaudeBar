@@ -12,8 +12,10 @@ function read(response) {
         // zero is shown too: an uncapped seat with nothing spent yet still says so
         if (!Number.isFinite(used) || used < 0) return {quotas: [], plan, account};
         const reset = resetDay(json.quota_reset_date_utc || json.quota_reset_date);
-        const text = String(Math.round(used)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' AI credits used, no cap' + (reset ? ', resets ' + reset : '');
-        return {quotas: [], notes: [{group: 'Monthly', label: 'AI credits', text}], plan, account};
+        const text = String(Math.round(used)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        const caption = ['No cap', plan ? plan + ' seat' : null, reset ? 'resets ' + reset : null].filter(Boolean).join(' \u00b7 ');
+        // no group: its own card, the credits as the big number
+        return {quotas: [], notes: [{label: 'AI credits this month', text, unit: 'used', caption}], plan, account};
     }
 
     const entitlement = Number(premium.entitlement) || 0;

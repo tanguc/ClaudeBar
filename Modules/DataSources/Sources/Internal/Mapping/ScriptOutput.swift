@@ -95,11 +95,15 @@ struct ScriptOutput: Decodable {
     }
 
     /// A line under a group with nothing to measure — "No usage reported".
+    /// Without a group it is a card of its own: `text` the big value, with
+    /// its `unit` and a muted `caption` under it.
     struct Note: Decodable {
-        let group: String
+        let group: String?
         let text: String
         /// The row's own name, unique in the report — the group's, unless said.
         let label: String?
+        let unit: String?
+        let caption: String?
     }
 
     let quotas: [Quota]?
@@ -146,7 +150,12 @@ struct ScriptOutput: Decodable {
             accountTier: plan.map(Self.tier),
             costUsage: costUsage,
             extensionMetrics: notes.flatMap { notes in
-                notes.isEmpty ? nil : notes.map { ExtensionMetric(label: $0.label ?? $0.group, value: $0.text, unit: "", group: $0.group) }
+                let metrics = notes.compactMap { note -> ExtensionMetric? in
+                    guard let label = note.label ?? note.group else { return nil }
+                    return ExtensionMetric(label: label, value: note.text, unit: note.unit ?? "",
+                                           caption: note.caption, group: note.group)
+                }
+                return metrics.isEmpty ? nil : metrics
             }
         )
     }

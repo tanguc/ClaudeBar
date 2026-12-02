@@ -8,6 +8,14 @@ import Sparkle
 
 /// The main menu content view with adaptive theme support via AppThemeProvider.
 /// Uses the pluggable theme system for consistent styling across all themes.
+/// fork: column widths of the accounts table, shared by its header and rows.
+private enum AccountTable {
+    static let session: CGFloat = 50
+    static let week: CGFloat = 44
+    static let reset: CGFloat = 62
+    static let bar: CGFloat = 54
+}
+
 struct MenuContentView: View {
     let monitor: QuotaMonitor
     let sessionMonitor: SessionMonitor
@@ -800,9 +808,6 @@ struct MenuContentView: View {
             if !tab.unpaused.isEmpty {
                 accountChips(tab)
             }
-            if let pool = tab.provider.accounts.pool {
-                poolLine(pool)
-            }
             if let state = newSessions.state(of: tab.provider) {
                 InUseStrip(state: state)
             }
@@ -960,85 +965,151 @@ struct MenuContentView: View {
             ?? tab.unpaused.first
     }
 
-    // fork: one full-width row per login, stacked, instead of a scrolling chip row
+    // fork: the logins as a table: what is left on each, and how far each week has run
     private func accountChips(_ tab: ProductTab) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("ACCOUNTS")
-                .popoverFont(9, weight: .semibold)
-                .foregroundStyle(theme.textTertiary)
-            ForEach(tab.unpaused, id: \.id) { account in
-                let hidden = focusedAccount(tab)?.id != account.id
-                HStack(spacing: 4) {
-                    Button {
-                        focusedAccountIds[tab.id] = account.id
-                        // fork: the menu bar follows the login picked last
-                        settings.menuBarPercentageProviderId = account.id
-                    } label: {
-                        HStack(spacing: 8) {
-                            if tab.provider.inUse?.isInUse(account) == true { InUseBadge() }
-                            Circle()
-                                .fill(account.lastError != nil ? theme.textTertiary
-                                      : theme.statusColor(for: monitor.status(of: account) ?? .healthy))
-                                .frame(width: 7, height: 7)
-                            Text(settings.shown(tab.provider.lineupName(of: account)))
-                                .lineLimit(1)
-                                .truncationMode(.middle)
-                            Spacer(minLength: 0)
-                            // fork: when the login's weekly quota resets, so the next expiry reads at a glance
-                            if let weekly = monitor.usage(of: account)?.quota(for: .weekly),
-                               let clock = weekly.resetClock() {
-                                Text(clock)
-                                    .popoverFont(10)
-                                    .monospacedDigit()
-                                    .lineLimit(1)
-                                    .foregroundStyle(theme.textTertiary)
-                                    .help("Weekly \(weekly.resetTimestampDescription ?? "reset") - \(clock)")
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .help("Show \(settings.shown(tab.provider.lineupName(of: account)))")
-                    // One click switches: the other logins end in "Use".
-                    if tab.provider.inUse?.canBeInUse(account) == true, tab.provider.inUse?.isInUse(account) != true {
-                        Button { newSessions.use(account) } label: {
-                            Text("Use")
-                                .popoverFont(10, weight: .bold)
-                                .foregroundStyle(theme.accentPrimary)
-                        }
-                        .buttonStyle(.plain)
-                        .help("Use \(settings.shown(tab.provider.lineupName(of: account))) for new terminal sessions")
-                        .accessibilityLabel("Use \(settings.shown(tab.provider.lineupName(of: account))) for new terminal sessions")
-                    }
+        let usages = tab.unpaused.map { monitor.usage(of: $0) }
+        let showsSession = usages.contains { $0?.quota(for: .session) != nil }
+        let showsWeek = usages.contains { $0?.quota(for: .weekly) != nil }
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("ACCOUNTS")
+                Spacer(minLength: 0)
+                if showsSession { Text("5H LEFT").frame(width: AccountTable.session, alignment: .trailing) }
+                if showsWeek {
+                    Text("WEEK LEFT").frame(width: AccountTable.week, alignment: .trailing)
+                    Text("RESETS").frame(width: AccountTable.reset, alignment: .trailing)
                 }
-                .popoverFont(11, weight: .medium)
-                // The provider pills' height. A leading IN USE badge sits
-                // concentric: the same gap on its left as above and below it.
-                .frame(height: InUseBadge.chipHeight(in: theme))
-                .padding(.leading, tab.provider.inUse?.isInUse(account) == true ? InUseBadge.gap(in: theme) : 10)
-                .padding(.trailing, 10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: theme.pillCornerRadius).fill(hidden ? Color.clear : theme.glassBackground))
-                // Stroked across the edge, as the provider pills and the cards are:
-                // its anti-aliasing falls evenly on both sides, so the bottom edge
-                // is as heavy as the top. (strokeBorder lost the bottom's half pixel.)
-                .overlay(RoundedRectangle(cornerRadius: theme.pillCornerRadius).stroke(theme.glassBorder, lineWidth: theme.cardBorderWidth))
-                .foregroundStyle(hidden ? theme.textTertiary : theme.textPrimary)
-                .contextMenu { accountMenuFor(account) }
+            }
+            .popoverFont(9, weight: .semibold)
+            .foregroundStyle(theme.textTertiary)
+            .padding(.trailing, 10)
+            ForEach(tab.unpaused, id: \.id) { account in
+                accountRow(account, in: tab, showsSession: showsSession, showsWeek: showsWeek)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// "240% left across 3 logins" — the pool's sum, in `PoolText`'s words;
-    /// the Text is also what VoiceOver reads
-    /// (docs/features/providers/quota-pools/design.md).
-    private func poolLine(_ pool: Pool) -> some View {
-        Text(PoolText.line(for: pool))
-            .popoverFont(10, weight: .medium)
+    private func accountRow(_ account: Account, in tab: ProductTab, showsSession: Bool, showsWeek: Bool) -> some View {
+        let hidden = focusedAccount(tab)?.id != account.id
+        let name = settings.shown(tab.provider.lineupName(of: account))
+        let usage = monitor.usage(of: account)
+        return HStack(spacing: 4) {
+            Button {
+                focusedAccountIds[tab.id] = account.id
+                // fork: the menu bar follows the login picked last
+                settings.menuBarPercentageProviderId = account.id
+            } label: {
+                HStack(spacing: 8) {
+                    if tab.provider.inUse?.isInUse(account) == true { InUseBadge() }
+                    Circle()
+                        .fill(account.lastError != nil ? theme.textTertiary
+                              : theme.statusColor(for: monitor.status(of: account) ?? .healthy))
+                        .frame(width: 7, height: 7)
+                    Text(name)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 0)
+                    if showsSession { sessionCell(usage).frame(width: AccountTable.session, alignment: .trailing) }
+                    if showsWeek {
+                        weekCell(usage).frame(width: AccountTable.week, alignment: .trailing)
+                        resetCell(usage).frame(width: AccountTable.reset, alignment: .trailing)
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Show \(name)")
+            // One click switches: the other logins end in "Use".
+            if tab.provider.inUse?.canBeInUse(account) == true, tab.provider.inUse?.isInUse(account) != true {
+                Button { newSessions.use(account) } label: {
+                    Text("Use")
+                        .popoverFont(10, weight: .bold)
+                        .foregroundStyle(theme.accentPrimary)
+                }
+                .buttonStyle(.plain)
+                .help("Use \(name) for new terminal sessions")
+                .accessibilityLabel("Use \(name) for new terminal sessions")
+            }
+        }
+        .popoverFont(11, weight: .medium)
+        // At least the provider pills' height. A leading IN USE badge sits
+        // concentric: the same gap on its left as above and below it.
+        .frame(minHeight: InUseBadge.chipHeight(in: theme))
+        .padding(.vertical, 3)
+        .padding(.leading, tab.provider.inUse?.isInUse(account) == true ? InUseBadge.gap(in: theme) : 10)
+        .padding(.trailing, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: theme.pillCornerRadius).fill(hidden ? Color.clear : theme.glassBackground))
+        // Stroked across the edge, as the provider pills and the cards are:
+        // its anti-aliasing falls evenly on both sides, so the bottom edge
+        // is as heavy as the top. (strokeBorder lost the bottom's half pixel.)
+        .overlay(RoundedRectangle(cornerRadius: theme.pillCornerRadius).stroke(theme.glassBorder, lineWidth: theme.cardBorderWidth))
+        .foregroundStyle(hidden ? theme.textTertiary : theme.textPrimary)
+        .contextMenu { accountMenuFor(account) }
+    }
+
+    /// The share left, in its status colour.
+    private func leftText(_ quota: UsageQuota) -> some View {
+        Text("\(Int(quota.percentRemaining.rounded()))%")
+            .popoverFont(11, weight: .semibold)
+            .monospacedDigit()
+            .foregroundStyle(theme.statusColor(for: quota.status(under: settings.statusPolicy)))
+    }
+
+    private func smallText(_ text: String) -> some View {
+        Text(text)
+            .popoverFont(8, weight: .medium)
+            .monospacedDigit()
             .foregroundStyle(theme.textTertiary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .help(PoolText.help)
+            .lineLimit(1)
+    }
+
+    /// The 5-hour window: what is left and when it refills. A login whose
+    /// plan has no 5-hour limit (Ultra) says so instead of leaving a hole.
+    @ViewBuilder
+    private func sessionCell(_ usage: UsageSnapshot?) -> some View {
+        if let session = usage?.quota(for: .session) {
+            VStack(alignment: .trailing, spacing: 1) {
+                leftText(session)
+                smallText(session.timeUntilReset.map { "in " + QuotaCardText.countdown($0) } ?? "not started")
+            }
+        } else if usage?.quota(for: .weekly) != nil {
+            smallText("no limit")
+        } else {
+            smallText("-")
+        }
+    }
+
+    @ViewBuilder
+    private func weekCell(_ usage: UsageSnapshot?) -> some View {
+        if let week = usage?.quota(for: .weekly) { leftText(week) } else { smallText("-") }
+    }
+
+    /// The countdown to the weekly reset, and a bar of how much of the week
+    /// has run, on the same 7-day scale for every login: the fullest bar
+    /// resets first. The day and time are in the tooltip.
+    @ViewBuilder
+    private func resetCell(_ usage: UsageSnapshot?) -> some View {
+        if let week = usage?.quota(for: .weekly), let left = week.timeUntilReset, let resetsAt = week.resetsAt {
+            let length = week.window?.length ?? 7 * 86400
+            let run = min(1, max(0, 1 - left / length))
+            VStack(alignment: .trailing, spacing: 3) {
+                Text("in " + QuotaCardText.countdown(left))
+                    .popoverFont(9, weight: .medium)
+                    .monospacedDigit()
+                    .foregroundStyle(theme.textSecondary)
+                    .lineLimit(1)
+                ZStack(alignment: .leading) {
+                    Capsule().fill(theme.glassBorder)
+                    Capsule().fill(theme.textTertiary).frame(width: AccountTable.bar * run)
+                }
+                .frame(width: AccountTable.bar, height: 3)
+            }
+            .help("Weekly reset \(QuotaCardText.resetDay(resetsAt)), \(Int((run * 100).rounded()))% of the week gone")
+        } else {
+            smallText("-")
+        }
     }
 
     /// "Work is at 18% Session — causing Warning": the aggregate names its cause.
@@ -2026,6 +2097,18 @@ struct WrappedStatCard: View {
                         resetFooter(compactBadge: false) { clockedResetLine(timeOnly) }
                         resetFooter(compactBadge: true) { clockedResetLine(timeOnly) }
                     }
+                } else if let resetsAt = quota.resetsAt, let left = quota.timeUntilReset, left > 0 {
+                    // fork: the clock on the left, never cut; the countdown on the right
+                    HStack(spacing: 4) {
+                        (Text("Resets ") + Text(QuotaCardText.resetDay(resetsAt)).bold().foregroundColor(theme.textSecondary))
+                            .lineLimit(1)
+                        Spacer(minLength: 4)
+                        Text("in " + QuotaCardText.countdown(left))
+                            .lineLimit(1)
+                    }
+                    .popoverFont(9, weight: .medium)
+                    .monospacedDigit()
+                    .foregroundStyle(theme.textTertiary)
                 } else {
                     HStack(spacing: 3) {
                         Image(systemName: "clock.fill")
@@ -2036,6 +2119,7 @@ struct WrappedStatCard: View {
                     }
                     .foregroundStyle(theme.textTertiary)
                     .lineLimit(1)
+                    .help(resetText)
                 }
             } else if showsPaceBadge {
                 HStack { Spacer(); PaceBadge(pace: quota.pace) }
@@ -2046,8 +2130,8 @@ struct WrappedStatCard: View {
             // answers whether there is one; the card prints its words. It is
             // independent of `showsReset`: when a grid hoists the shared
             // countdown above its cards, each card still prints its own.
-            if let forecast = QuotaCardText.forecastLine(for: quota) {
-                forecastLine(forecast)
+            if let verdict = QuotaCardText.verdict(for: quota) {
+                verdictLine(verdict)
             }
         }
         .padding(12)
@@ -2108,23 +2192,16 @@ struct WrappedStatCard: View {
         }
     }
 
-    /// The forecast sentence under the reset line — "Runs out in 38m — 34m
-    /// before it resets". Muted, up to two rows, and it carries *at this pace* as its
-    /// tooltip: the number is the window's average, never a promise.
-    private func forecastLine(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Image(systemName: "hourglass")
-                .popoverFont(7)
-                .foregroundStyle(theme.textTertiary)
-
-            // fork: an explicit break where the dash was, so each half stays whole
-            Text(text.replacingOccurrences(of: " — ", with: "\n"))
-                .font(theme.font(size: popoverTextSize.readable(8), weight: .medium))
-                .foregroundStyle(theme.textTertiary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .lineLimit(2)
-        .help(QuotaCardText.forecastQualifier)
+    /// fork: the forecast as one line, in the status colour when the window
+    /// runs out before it refills. It carries *at this pace* as its tooltip:
+    /// the time is the window's average, never a promise.
+    private func verdictLine(_ verdict: QuotaCardText.Verdict) -> some View {
+        Text(verdict.text)
+            .font(theme.font(size: popoverTextSize.readable(9), weight: .semibold))
+            .foregroundStyle(verdict.runsOut ? statusColor : theme.textTertiary)
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
+            .help(QuotaCardText.forecastQualifier)
     }
 
     /// The reset time and, on the right, the pace badge, on one row.

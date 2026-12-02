@@ -57,6 +57,56 @@ enum QuotaCardText {
     /// not a promise about the next burst.
     static let forecastQualifier = "at this pace"
 
+    /// fork: the forecast as one verdict, its time on the same clock as the
+    /// reset line: "Lasts until reset", "Runs out ~Wed 02:00, 1d 15h early".
+    struct Verdict: Equatable {
+        let text: String
+        let runsOut: Bool
+    }
+
+    static func verdict(for quota: UsageQuota, at now: Date = Date(), calendar: Calendar = .current,
+                        locale: Locale = .current) -> Verdict? {
+        switch quota.forecast(at: now) {
+        case nil: return nil
+        case .lastsUntilReset: return Verdict(text: "Lasts until reset", runsOut: false)
+        case .runsOut(let runsOutIn, let beforeReset):
+            let empty = now.addingTimeInterval(runsOutIn / .seconds(1))
+            return Verdict(text: "Runs out ~\(resetDay(empty, now: now, calendar: calendar, locale: locale)), \(duration(beforeReset)) early",
+                           runsOut: true)
+        }
+    }
+
+    /// fork: a countdown without seconds, for the reset line and the accounts
+    /// table: "2d 9h", "5h 10m", "45m", "<1m".
+    static func countdown(_ seconds: TimeInterval) -> String {
+        seconds < 60 ? "<1m" : duration(.seconds(seconds))
+    }
+
+    /// fork: when a reset lands, on the clock: "18:00" today, "tomorrow 09:00",
+    /// "Thu 18:00" within the week, "3 Jan 18:00" further out.
+    static func resetDay(_ date: Date, now: Date = Date(), calendar: Calendar = .current,
+                         locale: Locale = .current) -> String {
+        func format(_ template: String) -> String {
+            let formatter = DateFormatter()
+            formatter.locale = locale
+            formatter.calendar = calendar
+            formatter.timeZone = calendar.timeZone
+            formatter.setLocalizedDateFormatFromTemplate(template)
+            return formatter.string(from: date)
+        }
+        let clock = format("jmm")
+        if calendar.isDate(date, inSameDayAs: now) { return clock }
+        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(date, inSameDayAs: tomorrow) {
+            return "tomorrow \(clock)"
+        }
+        let startOfToday = calendar.startOfDay(for: now)
+        if let days = calendar.dateComponents([.day], from: startOfToday, to: calendar.startOfDay(for: date)).day,
+           days < 7 {
+            return "\(format("EEE")) \(clock)"
+        }
+        return "\(format("dMMM")) \(clock)"
+    }
+
     /// A compact duration: *42s*, *38m*, *3h*, *1h 12m*, *2d 5h*.
     static func duration(_ duration: Duration) -> String {
         let total = max(0, Int((duration / .seconds(1)).rounded()))

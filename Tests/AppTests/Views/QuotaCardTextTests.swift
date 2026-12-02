@@ -112,6 +112,44 @@ struct QuotaCardTextTests {
         #expect(QuotaCardText.forecastLine(for: balance, at: Self.now) == nil)
     }
 
+    // MARK: - fork: verdict, countdown and reset day
+
+    private static let utc: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }()
+    private static let posix = Locale(identifier: "en_GB")
+
+    @Test func `should give one verdict with the run-out on the reset line's clock`() {
+        // 20% left of a 3h 44m window with 1h 12m to the reset: empty in 38m.
+        let quota = session(left: 20, length: 13_440, resetsIn: 4_320)
+        let verdict = QuotaCardText.verdict(for: quota, at: Self.now, calendar: Self.utc, locale: Self.posix)
+        // now is 2027-01-15 08:00 UTC, so 38m later is 08:38 the same day
+        #expect(verdict == .init(text: "Runs out ~08:38, 34m early", runsOut: true))
+        let calm = session(left: 90, length: 5 * 3600, resetsIn: 72 * 60)
+        #expect(QuotaCardText.verdict(for: calm, at: Self.now) == .init(text: "Lasts until reset", runsOut: false))
+        #expect(QuotaCardText.verdict(for: session(left: 40, length: nil, resetsIn: 3_600), at: Self.now) == nil)
+    }
+
+    @Test func `should count down without seconds`() {
+        #expect(QuotaCardText.countdown(20) == "<1m")
+        #expect(QuotaCardText.countdown(45 * 60) == "45m")
+        #expect(QuotaCardText.countdown(5 * 3600 + 10 * 60) == "5h 10m")
+        #expect(QuotaCardText.countdown(2 * 86400 + 9 * 3600 + 59) == "2d 9h")
+    }
+
+    @Test func `should name the reset day by distance: today, tomorrow, weekday, date`() {
+        let day: (TimeInterval) -> String = {
+            QuotaCardText.resetDay(Self.now.addingTimeInterval($0), now: Self.now, calendar: Self.utc, locale: Self.posix)
+        }
+        // now: Friday 2027-01-15 08:00 UTC
+        #expect(day(2 * 3600) == "10:00")
+        #expect(day(26 * 3600) == "tomorrow 10:00")
+        #expect(day(3 * 86400) == "Mon 08:00")
+        #expect(day(9 * 86400) == "24 Jan 08:00")
+    }
+
     @Test func `should print a run-out in seconds, minutes, hours and days`() {
         #expect(QuotaCardText.duration(.seconds(42)) == "42s")
         #expect(QuotaCardText.duration(.seconds(38 * 60)) == "38m")

@@ -203,7 +203,11 @@ struct CopilotDefinitionTests {
         let body = #"{"copilot_plan":"business","quota_reset_date_utc":"2026-12-01T00:00:00.000Z","quota_snapshots":{"premium_interactions":{"unlimited":true,"credits_used":6326}}}"#
         let snapshot = try await make(mode: "copilotAPI", body: body).refreshPlain()
         #expect(snapshot.quotas.isEmpty)
-        #expect(snapshot.extensionMetrics?.map(\.value) == ["6,326 AI credits used, no cap, resets 1 Dec"])
+        let metric = try #require(snapshot.extensionMetrics?.first)
+        #expect(metric.value == "6,326")
+        #expect(metric.unit == "used")
+        #expect(metric.caption == "No cap \u{00b7} business seat \u{00b7} resets 1 Dec")
+        #expect(metric.group == nil)
     }
 
     @Test func `should read a GHE.com tenant's Copilot API from its own API host`() async throws {
@@ -223,7 +227,8 @@ struct CopilotDefinitionTests {
         let body = #"{"copilot_plan":"business","quota_reset_date_utc":"2027-01-01T00:00:00.000Z","quota_snapshots":{"premium_interactions":{"unlimited":true,"credits_used":0}}}"#
         let snapshot = try await make(mode: "copilotAPI", body: body).refreshPlain()
         #expect(snapshot.quotas.isEmpty)
-        #expect(snapshot.extensionMetrics?.map(\.value) == ["0 AI credits used, no cap, resets 1 Jan"])
+        #expect(snapshot.extensionMetrics?.map(\.value) == ["0"])
+        #expect(snapshot.extensionMetrics?.first?.caption == "No cap \u{00b7} business seat \u{00b7} resets 1 Jan")
     }
 
     @Test func `should read the Copilot API with the token in the newest file the token file setting matches`() async throws {

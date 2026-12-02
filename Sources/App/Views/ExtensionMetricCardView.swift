@@ -48,6 +48,13 @@ struct ExtensionMetricCardView: View {
                     .minimumScaleFactor(0.7)
             }
 
+            if let caption = metric.caption {
+                Text(caption)
+                    .popoverFont(9, weight: .medium)
+                    .foregroundStyle(theme.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             // Progress bar (if progress provided)
             if let progress = metric.progress {
                 QuotaProgressBar(
