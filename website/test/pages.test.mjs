@@ -33,7 +33,7 @@ test("the landing page shows sample members only, labelled as such", () => {
 });
 
 test("Sparkle's feed stays on GitHub Pages", () => {
-  assert.match(pages.landing, /https:\/\/tddworks\.github\.io\/ClaudeBar\/appcast\.xml/);
+  assert.match(pages.landing, /https:\/\/tanguc\.github\.io\/tosun-bar\/appcast\.xml/);
 });
 
 // The built-in providers, as the app finds them: every definition in the bundle, in lineup order.

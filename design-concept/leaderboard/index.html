@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClaudeBar Leaderboard — Design</title>
+<title>Tosun Bar Leaderboard — Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -192,7 +192,7 @@ tr.me td{background:var(--mint)}
 <header class="top">
   <div>
     <h1>Leaderboard</h1>
-    <p>Join with a username, choose which providers to share, and ClaudeBar uploads your daily token totals so you can see where you rank. Pop theme. Sample data throughout.</p>
+    <p>Join with a username, choose which providers to share, and Tosun Bar uploads your daily token totals so you can see where you rank. Pop theme. Sample data throughout.</p>
   </div>
   <div class="legend">
     <span class="tag">1 · Join</span><span class="tag">2 · Your rank</span><span class="tag">3 · Settings</span><span class="tag">4 · Web board</span><span class="tag" style="background:var(--sun)">5 · Turn it off</span>
@@ -203,12 +203,12 @@ tr.me td{background:var(--mint)}
   <!-- 1 + 2: one interactive popover -->
   <div class="col">
     <p class="section-title">In the popover · interactive</p>
-    <div class="pop" aria-label="ClaudeBar popover, Leaderboard tab">
+    <div class="pop" aria-label="Tosun Bar popover, Leaderboard tab">
       <div class="pop-head">
         <div class="logo" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
         </div>
-        <div><h2>ClaudeBar</h2><small>Your quotas, the cute way</small></div>
+        <div><h2>Tosun Bar</h2><small>Your quotas, the cute way</small></div>
         <span class="pill" id="statusPill">NOT JOINED</span>
       </div>
       <div class="tabs" aria-hidden="true"><span class="on" id="lbTab">🏆 Leaderboard</span><span id="claudeTab">Claude</span><span>Codex</span><span>Gemini</span></div>
@@ -217,7 +217,7 @@ tr.me td{background:var(--mint)}
       <form id="joinView" class="col" style="gap:12px" novalidate>
         <div class="card lav col" style="gap:4px">
           <p class="label">Join the board</p>
-          <p style="font-weight:800;font-size:20px;line-height:1.15">Rank your token usage against other ClaudeBar users</p>
+          <p style="font-weight:800;font-size:20px;line-height:1.15">Rank your token usage against other Tosun Bar users</p>
         </div>
         <div class="card col" style="gap:12px">
           <div class="field">
@@ -311,8 +311,8 @@ tr.me td{background:var(--mint)}
       <p style="font-weight:800;font-size:22px">Leaderboard</p>
       <div class="card" id="onCard">
         <div class="setrow lead">
-          <div><b>Leaderboard in ClaudeBar</b><span class="new">NEW</span><p id="onSub">Shows the Leaderboard tab in the menu.</p></div>
-          <span class="sw"><input type="checkbox" id="lbOn" checked aria-label="Leaderboard in ClaudeBar"><i></i></span>
+          <div><b>Leaderboard in TosunBar</b><span class="new">NEW</span><p id="onSub">Shows the Leaderboard tab in the menu.</p></div>
+          <span class="sw"><input type="checkbox" id="lbOn" checked aria-label="Leaderboard in TosunBar"><i></i></span>
         </div>
       </div>
       <div class="col" id="memberCards" style="gap:10px">
@@ -340,14 +340,14 @@ tr.me td{background:var(--mint)}
 
   <!-- 4: web -->
   <div class="col" id="web" style="flex:1 1 640px;min-width:0">
-    <p class="section-title">Web board · tddworks.github.io/ClaudeBar/leaderboard</p>
+    <p class="section-title">Web board · tanguc.github.io/tosun-bar/leaderboard</p>
     <div class="web">
-      <div class="browser" aria-hidden="true"><i></i><i></i><i></i><span class="url mono">tddworks.github.io/ClaudeBar/leaderboard</span></div>
+      <div class="browser" aria-hidden="true"><i></i><i></i><i></i><span class="url mono">tanguc.github.io/tosun-bar/leaderboard</span></div>
       <div class="web-body">
         <div class="web-head">
           <div>
             <h2>Token Leaderboard</h2>
-            <p id="webSub">Top ClaudeBar users by tokens · last 7 days</p>
+            <p id="webSub">Top Tosun Bar users by tokens · last 7 days</p>
           </div>
           <div class="filters">
             <div class="seg" role="group" aria-label="Period" id="webPeriod" style="min-width:230px"></div>
@@ -361,7 +361,7 @@ tr.me td{background:var(--mint)}
             <tbody id="webRows"></tbody>
           </table>
         </div>
-        <p class="note">Mix: <span style="color:#7C5CFF;font-weight:800">■</span> Claude <span style="color:#1FA37A;font-weight:800">■</span> Codex <span style="color:#F29B38;font-weight:800">■</span> Mistral. Totals are self-reported by each user's ClaudeBar.</p>
+        <p class="note">Mix: <span style="color:#7C5CFF;font-weight:800">■</span> Claude <span style="color:#1FA37A;font-weight:800">■</span> Codex <span style="color:#F29B38;font-weight:800">■</span> Mistral. Totals are self-reported by each user's Tosun Bar.</p>
       </div>
     </div>
   </div>
@@ -453,7 +453,7 @@ const avatar=(r,i)=>`<span class="av" style="background:${r.me?'#fff':AV[i%AV.le
 function render(){
   const R=rows(),per=PERIODS.find(p=>p.id===state.period),provName=state.prov==='all'?'all providers':PROVIDERS.find(p=>p.id===state.prov).name;
   seg($('#periodSeg'));seg($('#webPeriod'));chips($('#provChips'));chips($('#webChips'));
-  $('#webSub').textContent=`Top ClaudeBar users by tokens · ${provName} · ${per.label.toLowerCase()}`;
+  $('#webSub').textContent=`Top Tosun Bar users by tokens · ${provName} · ${per.label.toLowerCase()}`;
   // popover
   const me=R.find(r=>r.me);
   if(state.joined){
@@ -491,7 +491,7 @@ $('#joinView').onsubmit=e=>{
   applyOn();$('#myName').textContent='@'+state.user;$('#setName').textContent='@'+state.user;
   render();
 };
-// Leaderboard in ClaudeBar: off hides the tab and stops uploads; a member is paused, not removed.
+// Leaderboard in Tosun Bar: off hides the tab and stops uploads; a member is paused, not removed.
 function applyOn(){
   const on=state.on;
   $('#lbOn').checked=on;

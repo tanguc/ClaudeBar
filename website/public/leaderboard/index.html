@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClaudeBar Leaderboard</title>
-<meta name="description" content="Top ClaudeBar users by AI coding tokens, shared by choice from their own Macs.">
+<title>Tosun Bar Leaderboard</title>
+<meta name="description" content="Top Tosun Bar users by AI coding tokens, shared by choice from their own Macs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -77,8 +77,8 @@ a.plink svg{width:14px;height:14px}
 <body>
 <main class="wrap">
   <header>
-    <h1>ClaudeBar Leaderboard</h1>
-    <p class="sub" id="subtitle">Top ClaudeBar users by tokens · last 7 days</p>
+    <h1>Tosun Bar Leaderboard</h1>
+    <p class="sub" id="subtitle">Top Tosun Bar users by tokens · last 7 days</p>
   </header>
 
   <div class="bar">
@@ -97,11 +97,11 @@ a.plink svg{width:14px;height:14px}
 
   <section class="globe-wrap" id="globe-section" aria-labelledby="globe-title">
     <div class="globe-card">
-      <div id="globe" role="img" aria-label="Globe of ClaudeBar members by country"></div>
+      <div id="globe" role="img" aria-label="Globe of Tosun Bar members by country"></div>
       <div class="globe-msg" id="globe-loading">Loading the globe…</div>
       <div class="globe-msg" id="globe-empty" hidden>No one has shared their country yet.</div>
       <div class="globe-head">
-        <h2 id="globe-title">Where ClaudeBar is used</h2>
+        <h2 id="globe-title">Where Tosun Bar is used</h2>
       </div>
       <div class="globe-legend">
         <span>Last 30 days · drag to turn</span>
@@ -117,13 +117,13 @@ a.plink svg{width:14px;height:14px}
         <p class="foot" id="globe-tokens-from">Last 30 days. Tokens show for countries with 3+ members.</p>
       </div>
       <div class="card"><div class="label">Countries · tokens</div><ol id="globe-list"></ol></div>
-      <p class="note"><b>A country shows from its first member.</b> Its tokens show once 3 members there share it, so no total is one person's own. <b>Add or remove your country:</b> ClaudeBar → Settings → Leaderboard → Show my country on the globe. Only your country is kept, never your city or IP, and turning it off removes it at once.</p>
+      <p class="note"><b>A country shows from its first member.</b> Its tokens show once 3 members there share it, so no total is one person's own. <b>Add or remove your country:</b> TosunBar → Settings → Leaderboard → Show my country on the globe. Only your country is kept, never your city or IP, and turning it off removes it at once.</p>
     </div>
   </section>
 
   <p class="note">Profile links are added by each member and aren't verified.</p>
 
-  <p class="note">Totals are shared by each member's own ClaudeBar: daily token counts only, never prompts or projects. Join from the Leaderboard tab in the <a href="https://github.com/tddworks/ClaudeBar">ClaudeBar</a> menu.</p>
+  <p class="note">Totals are shared by each member's own Tosun Bar: daily token counts only, never prompts or projects. Join from the Leaderboard tab in the <a href="https://github.com/tanguc/tosun-bar">Tosun Bar</a> menu.</p>
 </main>
 <script type="module" src="/leaderboard/globe.js"></script>
 
@@ -193,7 +193,7 @@ function controls() {
   const period = PERIODS.find(([id]) => id === state.period)[1].toLowerCase();
   const provider = PROVIDERS.find(([id]) => id === state.provider)[1];
   document.getElementById("subtitle").textContent =
-    `Top ClaudeBar users by tokens · ${state.provider ? provider : "all providers"} · ${period}`;
+    `Top Tosun Bar users by tokens · ${state.provider ? provider : "all providers"} · ${period}`;
 }
 
 function render(standings) {

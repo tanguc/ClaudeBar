@@ -120,7 +120,7 @@ th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted
     <div class="step-title"><span class="n">1</span>A Share button on <i>Your rank</i></div>
     <div class="row">
       <div class="pop">
-        <div class="pop-head"><div class="logo">🦙</div><div><h2>ClaudeBar</h2><small>Your quotas, the cute way</small></div><span class="pill">● RANKED</span></div>
+        <div class="pop-head"><div class="logo">🦙</div><div><h2>Tosun Bar</h2><small>Your quotas, the cute way</small></div><span class="pill">● RANKED</span></div>
         <div class="tabs"><span>MiniMax</span><span>Command Code</span><span class="on">🏆 Leaderboard</span></div>
         <div class="card">
           <div class="rank-top"><span class="label">Your rank · 7 days</span><button class="share-btn ring">↗ Share</button></div>
@@ -147,7 +147,7 @@ th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted
     <div class="step-title"><span class="n">2</span>The share sheet, inside the popover</div>
     <div class="row">
       <div class="pop" style="height:760px">
-        <div class="pop-head"><div class="logo">🦙</div><div><h2>ClaudeBar</h2><small>Your quotas, the cute way</small></div><span class="pill">● RANKED</span></div>
+        <div class="pop-head"><div class="logo">🦙</div><div><h2>Tosun Bar</h2><small>Your quotas, the cute way</small></div><span class="pill">● RANKED</span></div>
         <div class="tabs"><span>MiniMax</span><span>Command Code</span><span class="on">🏆 Leaderboard</span></div>
         <div class="card board-ghost" style="height:600px"></div>
         <div class="scrim"></div>
@@ -171,7 +171,7 @@ th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted
           <li><b>Name:</b> starts as the eye on <i>Your rank</i> has it. With the eye on, it starts masked, so screen-sharers stay safe.</li>
           <li><b>Copy image</b> is the main action: paste into X, Slack or Discord. <b>Save…</b> writes a PNG. <b>Share…</b> opens the Mac's share menu (Messages, AirDrop, Mail…).</li>
         </ul>
-        <p>No text field, no "post to X" button. ClaudeBar never signs in anywhere to post for you.</p>
+        <p>No text field, no "post to X" button. Tosun Bar never signs in anywhere to post for you.</p>
       </div>
     </div>
   </section>
@@ -218,7 +218,7 @@ function card({ rank, of, name, tokens, view, mix, wide }) {
   const where = rank / of <= 0.5 ? `<span class="badge">Top ${top}%</span>` : `<span class="badge">#${rank} of ${of}</span>`;
   const bar = `<div class="mix">${mix.map(m => `<span style="width:${m.p}%;background:${m.c}"></span>`).join("")}</div>
     <div class="legend">${mix.filter(m => m.p > 0).map(m => `<span><i style="background:${m.c}"></i>${m.n} ${m.p}%</span>`).join("")}</div>`;
-  const brand = `<div class="brand"><span class="lg">🦙</span>ClaudeBar Leaderboard</div>`;
+  const brand = `<div class="brand"><span class="lg">🦙</span>Tosun Bar Leaderboard</div>`;
   const foot = `<div class="foot"><span>claudebar.tddworks.com/leaderboard</span><span>tokens only</span></div>`;
   if (wide) return `
     <div class="left">${brand}<div class="hero"><div class="bigrank">#${rank}</div></div><div class="of"><b>of ${of} members</b></div></div>

@@ -1,9 +1,9 @@
 #!/bin/sh
 # Example daily usage probe — uses config values from Settings
-# $CLAUDEBAR_API_KEY and $CLAUDEBAR_BASE_URL are injected automatically
+# $TOSUN_BAR_API_KEY and $TOSUN_BAR_BASE_URL are injected automatically
 #
 # Replace with real data:
-#   curl -s -H "Authorization: Bearer $CLAUDEBAR_API_KEY" "$CLAUDEBAR_BASE_URL/daily"
+#   curl -s -H "Authorization: Bearer $TOSUN_BAR_API_KEY" "$TOSUN_BAR_BASE_URL/daily"
 
 TODAY=$(date +%Y-%m-%d)
 YESTERDAY=$(date -v-1d +%Y-%m-%d)

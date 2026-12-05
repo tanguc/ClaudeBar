@@ -1,6 +1,6 @@
 # Website
 
-ClaudeBar's site at **https://claudebar.tddworks.com**: the landing page, the leaderboard page and its globe. Static files only, served by the `claudebar-site` Cloudflare Worker (static assets, so page views cost nothing). The leaderboard data comes from the API at `claudebar-api.tddworks.com`, which lives in a separate, private repo.
+Tosun Bar's site at **https://github.com/tanguc/tosun-bar**: the landing page, the leaderboard page and its globe. Static files only, served by the `tosun-bar-site` Cloudflare Worker (static assets, so page views cost nothing). The leaderboard data comes from the API at `claudebar-api.tddworks.com`, which lives in a separate, private repo.
 
 Sparkle's update feed is **not** here: `docs/appcast.xml` stays on GitHub Pages, and `docs/index.html` only points to this site.
 
@@ -12,7 +12,7 @@ Sparkle's update feed is **not** here: `docs/appcast.xml` stays on GitHub Pages,
 | `public/404.html` | Not found |
 | `client/globe.ts` | The globe (three.js), bundled into `public/leaderboard/globe.js` |
 | `test/` | Checks on the files that ship: the CSP, text-only board rendering, sample-only names |
-| `cloudflare.config.ts` | The Worker and its route `claudebar.tddworks.com/*` |
+| `cloudflare.config.ts` | The Worker and its route `github.com/tanguc/tosun-bar/*` |
 
 ## Files you won't find in git
 
@@ -45,6 +45,6 @@ npx serve public                    # or any static server
 
 `.github/workflows/website.yml` builds and tests every pull request that touches the site, and deploys on pushes to `main` that change `website/**`, `docs/screenshots/**`, `docs/sponsors/**` or `docs/app-icon.png`. The runner checks out the repo, `npm run build` copies the assets and bundles the globe, and `cf deploy` uploads `public/`.
 
-It needs two repo secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers Routes, Edit, on `tddworks.com` only) and `CLOUDFLARE_ACCOUNT_ID`. Pull requests never see them.
+It needs two repo secrets: `CLOUDFLARE_API_TOKEN` (Workers Scripts and Workers Routes, Edit, on `github.com/tanguc` only) and `CLOUDFLARE_ACCOUNT_ID`. Pull requests never see them.
 
 A maintainer can also deploy by hand with the [`cf` CLI](https://developers.cloudflare.com/cf): `npm run deploy`.

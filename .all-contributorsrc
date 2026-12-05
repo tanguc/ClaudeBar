@@ -1,6 +1,6 @@
 {
-  "projectName": "claudebar",
-  "projectOwner": "tddworks",
+  "projectName": "tosun-bar",
+  "projectOwner": "tanguc",
   "repoType": "github",
   "repoHost": "https://github.com",
   "files": [
@@ -19,7 +19,7 @@
       "login": "hanrw",
       "name": "itshan",
       "avatar_url": "https://avatars.githubusercontent.com/u/1201118?v=4",
-      "profile": "https://tddworks.com/",
+      "profile": "https://github.com/hanrw",
       "contributions": [
         "code",
         "doc",

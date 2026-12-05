@@ -4,7 +4,7 @@ description: Contributor design for the Leaderboard. Join with a username, share
 
 # Leaderboard: design
 
-**Status:** BUILT on `feat/leaderboard-app`. The server is deployed at `https://claudebar-api.tddworks.com`; its code, storage and security internals live in the private repo `tddworks/claudebar-server`. User guide: [README.md](README.md). The screens are drawn in [design-concept/leaderboard/index.html](../../../design-concept/leaderboard/index.html). This document is the contract the build follows; where code later disagrees, the code is behind until this document says otherwise. **Several devices per member ([§2a](#2a--devices-one-member-several-machines)) is built on the server, not yet in the app**, asked for in [#507](https://github.com/tddworks/ClaudeBar/issues/507); until the app has it, a member is one key on one Mac.
+**Status:** BUILT on `feat/leaderboard-app`. The server is deployed at `https://claudebar-api.tddworks.com`; its code, storage and security internals live in the private repo `tddworks/claudebar-server`. User guide: [README.md](README.md). The screens are drawn in [design-concept/leaderboard/index.html](../../../design-concept/leaderboard/index.html). This document is the contract the build follows; where code later disagrees, the code is behind until this document says otherwise. **Several devices per member ([§2a](#2a--devices-one-member-several-machines)) is built on the server, not yet in the app**, asked for in [#507](https://github.com/tanguc/tosun-bar/issues/507); until the app has it, a member is one key on one Mac.
 
 This document owns **joining the board, what a member shares, how a member's uploads are trusted, and how members are ranked on a board**. Its neighbours own the rest:
 
@@ -13,7 +13,7 @@ This document owns **joining the board, what a member shares, how a member's upl
 | How a day's tokens are read from a tool's logs, and deduplicated | [daily-usage/design.md](../usage-history/daily-usage/design.md) · [dedup.md](../usage-history/daily-usage/dedup.md) |
 | `UsageHistory`, the login that owns it, and the 30-day ledger | [CANONICAL_MODEL.md](../../architecture/CANONICAL_MODEL.md) |
 | Where settings persist | [docs/settings.md](../../settings.md) |
-| The other destination ClaudeBar sends its own state to, and its Keychain fallback | [notify/design.md](../alerting/notify/design.md) |
+| The other destination Tosun Bar sends its own state to, and its Keychain fallback | [notify/design.md](../alerting/notify/design.md) |
 
 ---
 
@@ -31,7 +31,7 @@ The design concept is the only surface so far, and its words are where the names
   "Today | 7 days | 30 days"            ← the periods, a closed set
   "Leave and delete my data"            ← leaving is deletion, not hiding
   "Show me on the web board"            ← visibility is separate from membership
-  "Leaderboard in ClaudeBar"            ← on/off is a pause, neither hiding nor leaving
+  "Leaderboard in TosunBar"            ← on/off is a pause, neither hiding nor leaving
   "Turn off ▾"                          ← one way out in the tab: globe, pause, or leave
 ```
 
@@ -66,21 +66,21 @@ Two findings fall out of these. A rank is never a property of a member alone; it
 | **Device code** | The 8 characters a new device shows; a device the member already has approves it within 10 minutes, once | a password, or a recovery code |
 | **Username** | The public name, chosen at join, unique ignoring case | an account email, which is never sent |
 | **Daily tokens** | One provider's token counts for one local calendar day on one device: input, output, cache write, cache read, and *unsplit* — tokens a log keeps only as a total (Mistral) | `DailyUsageStat`, which also carries cost, sessions and working time that are never shared |
-| **Sharing** | The providers a member chose to upload | a provider being *enabled* in ClaudeBar |
+| **Sharing** | The providers a member chose to upload | a provider being *enabled* in TosunBar |
 | **Upload** | One signed `PUT /usage` carrying days of daily tokens | a *refresh*, which fetches quotas |
 | **Period** | `today`, `7d` or `30d`. Closed | an arbitrary date range |
 | **Visible** | Whether the member appears on the public board. A hidden member is still ranked for themselves | membership |
-| **On / off** | Whether ClaudeBar takes part in the Leaderboard at all: its tab, and uploads. On until turned off, joined or not. Off is a **pause**: a member keeps their name, key and uploaded days, and their row stays on the board with its last totals | *visible* (a server fact) and *leaving* (deletion) |
+| **On / off** | Whether Tosun Bar takes part in the Leaderboard at all: its tab, and uploads. On until turned off, joined or not. Off is a **pause**: a member keeps their name, key and uploaded days, and their row stays on the board with its last totals | *visible* (a server fact) and *leaving* (deletion) |
 | **Signing key** | The Ed25519 key pair a device makes when it joins or is added. Private half on that device, public half on the server; the public half is the device's identity | an API token; there is no shared secret anywhere |
 
-"Daily tokens" is chosen over the user's "token usage" because *usage* already means quota usage everywhere else in ClaudeBar. Do not rename it back.
+"Daily tokens" is chosen over the user's "token usage" because *usage* already means quota usage everywhere else in Tosun Bar. Do not rename it back.
 
 ## 2 · The aggregate, from the root down
 
 One leaderboard, seen from each side of the wire; they meet only in the API. The app's side keeps your membership and each board as it last read it. A board's read is signed by the membership, and the `/me` answer it gets also updates the membership's copy of you: the one place one reaches into the other.
 
 ```
-Leaderboard (app)                          ClaudeBar's side of the leaderboard (root, app run)
+Leaderboard (app)                          Tosun Bar's side of the leaderboard (root, app run)
  ├─ membership : LeaderboardMembership     this device's side of a member
  │   ├─ the member, a copy                 FOLLOWS EVERY /me; MIRRORS THE SERVER'S MEMBER
  │   │   ├─ username : Username?           nil = not joined; the only "joined" flag
@@ -220,13 +220,13 @@ A Mac is either asking to be added or a member's device, never both: before appr
 
 ## 2a · Devices: one member, several machines
 
-**Status:** confirmed ([#512](https://github.com/tddworks/ClaudeBar/pull/512)). The server side, slice 11, is built (`tddworks/claudebar-server` #1); in the app, slices 12 ([#522](https://github.com/tddworks/ClaudeBar/pull/522)) and 13 ([#540](https://github.com/tddworks/ClaudeBar/pull/540)) are built, and 14–15 are not.
+**Status:** confirmed ([#512](https://github.com/tanguc/tosun-bar/pull/512)). The server side, slice 11, is built (`tddworks/claudebar-server` #1); in the app, slices 12 ([#522](https://github.com/tanguc/tosun-bar/pull/522)) and 13 ([#540](https://github.com/tanguc/tosun-bar/pull/540)) are built, and 14–15 are not.
 
 People code on more than one machine: a MacBook, a Mac mini, a Windows PC. A tool's logs hold only what ran on that machine, so a member's day is the sum of their machines' days. v1 can't express that: the key is per install, a second Mac can't join under a name already taken, and a copy of one Mac's key on another makes their uploads replace each other's days (§9).
 
 ### A device is a key
 
-Each device makes its own key and keeps the private half where its platform keeps secrets: the Keychain, with §4's fallback, on a Mac; Credential Manager or DPAPI on Windows ([#507](https://github.com/tddworks/ClaudeBar/issues/507)). Every signed request also carries the public half as `X-Key`. The server finds the device by its key, and the member through the device. It never uses `X-Member` for this: a rename on one device would leave that header stale on the others, and today a stale name is answered `401`, after which the app forgets its membership (`LeaderboardUploader`). The signed string doesn't change, so `vectors.json`'s signing cases don't either.
+Each device makes its own key and keeps the private half where its platform keeps secrets: the Keychain, with §4's fallback, on a Mac; Credential Manager or DPAPI on Windows ([#507](https://github.com/tanguc/tosun-bar/issues/507)). Every signed request also carries the public half as `X-Key`. The server finds the device by its key, and the member through the device. It never uses `X-Member` for this: a rename on one device would leave that header stale on the others, and today a stale name is answered `401`, after which the app forgets its membership (`LeaderboardUploader`). The signed string doesn't change, so `vectors.json`'s signing cases don't either.
 
 A client from before devices sends no `X-Key`. The server then finds the member by `X-Member`, and the device by whichever of the member's keys verifies the signature. Such a client still loses its membership when another device renames the member, as in v1. Its device stays in the list until removed, and its days count; once that Mac is updated and added again, the member removes the old entry.
 
@@ -308,7 +308,7 @@ Without this, a device approved by mistake, or a phished code (RFC 8628 §5.4), 
 The rule follows what the research found:
 - Products rank devices. WhatsApp deletes an account only from the primary phone ([faq](https://faq.whatsapp.com/2138577903196467)), and Signal and WhatsApp link only from it.
 - Apple delays changes that could lock you out ([Stolen Device Protection](https://support.apple.com/en-us/120340)).
-- ClaudeBar has no primary to name, so age stands in for it: the week is long enough for the notice in step 4 to be seen on a machine used weekly.
+- Tosun Bar has no primary to name, so age stands in for it: the week is long enough for the notice in step 4 to be seen on a machine used weekly.
 - A device past its first week, or a stolen key of one, can do everything the member can, as a v1 key could post and leave.
 
 Below, *past its first week* means the device that joined, or one added 7 days ago or more.
@@ -340,7 +340,7 @@ This answer is for every client, with or without `X-Key`, replacing v1's `400` f
 
 ### An earlier day that appears or grows
 
-**Status:** built ([#680](https://github.com/tddworks/ClaudeBar/issues/680), slice 18).
+**Status:** built ([#680](https://github.com/tanguc/tosun-bar/issues/680), slice 18).
 
 An upload resumes from the day of `lastUpload`; before that day it sends only the refused days, taking the rest as already on the server. But a day before it can still change on this device after the upload moved past it:
 - **A provider shared later.** Its logs hold the last weeks, and none of those days was ever sent.
@@ -358,7 +358,7 @@ Without this rule each such day stays off the board, or short on it, for good. S
 
 An earlier day whose total equals the one in `sent` isn't sent again. So an hour with nothing new sends only days the last upload sent, each as it sent it, and is still skipped (§4), the hour after an earlier day went included.
 
-**A day only replaces, and an earlier day is never sent smaller.** An earlier day can read smaller than the server holds: a log deleted, a login removed from ClaudeBar, a ledger read again from logs that lost lines (*A ledger is a cache* in [daily-usage §3](../usage-history/daily-usage/design.md#3--thirty-days-without-re-reading-thirty-days-the-ledger)). Such a day isn't sent: the server keeps what it took, as it does today for every day before the cut, and `sent` keeps the larger total, so the day goes again only once it grows past that. The tokens were used, and a missing log doesn't take them back; no rule lowers a number on a guess (*Two devices reading the same logs*). A change to how days are summed that raises an earlier day reaches the board; one that lowers it reaches only the days from `lastUpload`'s day on, which go as read.
+**A day only replaces, and an earlier day is never sent smaller.** An earlier day can read smaller than the server holds: a log deleted, a login removed from Tosun Bar, a ledger read again from logs that lost lines (*A ledger is a cache* in [daily-usage §3](../usage-history/daily-usage/design.md#3--thirty-days-without-re-reading-thirty-days-the-ledger)). Such a day isn't sent: the server keeps what it took, as it does today for every day before the cut, and `sent` keeps the larger total, so the day goes again only once it grows past that. The tokens were used, and a missing log doesn't take them back; no rule lowers a number on a guess (*Two devices reading the same logs*). A change to how days are summed that raises an earlier day reaches the board; one that lowers it reaches only the days from `lastUpload`'s day on, which go as read.
 
 Two gaps are left open on purpose, both where `sent` is behind the server:
 - **A lost answer.** An upload whose answer was lost (a timeout after it was sent) may have been taken while `sent` still holds the total before it. If a day it carried reads smaller before the next good upload, yet still larger than `sent`, that upload lowers the day to what the logs then hold. It takes a lost answer and a deleted log between two uploads; ruling it out would mean keeping every unanswered total across launches, a second record for that one case.
@@ -402,7 +402,7 @@ So such days count twice, bounded by the cap. Pointing them out to the member is
 
 **How a key gets copied.**
 - Migration Assistant transfers keychains, and the old Mac keeps its copy ([Keychain Access guide](https://support.apple.com/en-gb/guide/keychain-access/kyca1121/mac), [Migration Assistant](https://support.apple.com/en-us/102613)). A Time Machine restore brings back the whole account ([102551](https://support.apple.com/en-us/102551)).
-- The key is a generic-password item in the file-based login keychain: SecItem without `kSecUseDataProtectionKeychain` ([TN3137](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains)). An ad-hoc build keeps it in UserDefaults instead. Either way it comes along, with `~/.claudebar/settings.json`.
+- The key is a generic-password item in the file-based login keychain: SecItem without `kSecUseDataProtectionKeychain` ([TN3137](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains)). An ad-hoc build keeps it in UserDefaults instead. Either way it comes along, with `~/.tosun-bar/settings.json`.
 - The result is two machines that are one device, whose uploads replace each other's days, as in v1.
 
 **How the copy knows, before it uploads.** Next to its key a device keeps a hash of its Mac's hardware UUID (`IOPlatformUUID`, in the I/O Registry's `IOPlatformExpertDevice`), salted with the key's public half, and never sends it. Every key made on a Mac, on join, when added, or by *Make this Mac its own device*, is recorded with that Mac's hash; forgetting a key, by leaving or being removed, forgets its hash too.
@@ -583,11 +583,11 @@ X-Nonce:     <16 random bytes, base64url>
 X-Signature: base64url( sign( METHOD \n PATH?QUERY \n TIMESTAMP \n NONCE \n hex(SHA256(body bytes)) ) )
 ```
 
-Every request, signed or not (`POST /join` and `POST /devices` too), also carries `X-Client: <name>/<version>`: the macOS app `claudebar-macos/<version>`, ClaudeBar for Windows `claudebar-windows/<version>`. It isn't a credential and isn't signed; it lets the server tell clients apart and refuse one broken version alone, answered `426 clientRefused` on every route ([#507](https://github.com/tddworks/ClaudeBar/issues/507)). A request without it comes from a macOS app from before this rule.
+Every request, signed or not (`POST /join` and `POST /devices` too), also carries `X-Client: <name>/<version>`: the macOS app `claudebar-macos/<version>`, Tosun Bar for Windows `claudebar-windows/<version>`. It isn't a credential and isn't signed; it lets the server tell clients apart and refuse one broken version alone, answered `426 clientRefused` on every route ([#507](https://github.com/tanguc/tosun-bar/issues/507)). A request without it comes from a macOS app from before this rule.
 
 **A removed device's key** is answered `401 {error: "unauthorized", message, removedBy: {publicKey, label}}` on every signed route, so an app from before devices forgets its membership as it does for a member the server forgot.
 
-**Periods per device, in one query.** A board joins each row to its device and keeps the rows inside that device's own period, v1's window ending on the device's date rather than one date, then sums per member as v1 does. The device's date is its `today` while that is within a day of UTC's, and UTC's date once it isn't, so a device that stopped uploading (removed, turned off, a wiped Mac) ages out of *Today* and *7 days* as v1's rows do. For a 7-day window, say: `end = CASE WHEN julianday(date('now')) - julianday(device.today) <= 1 THEN device.today ELSE date('now') END`, then `WHERE row.day BETWEEN date(end, '-6 days') AND end … GROUP BY member`. One member's week can span time zones that way and still be one `GROUP BY`; the indexes and the exact SQL are `claudebar-server`'s.
+**Periods per device, in one query.** A board joins each row to its device and keeps the rows inside that device's own period, v1's window ending on the device's date rather than one date, then sums per member as v1 does. The device's date is its `today` while that is within a day of UTC's, and UTC's date once it isn't, so a device that stopped uploading (removed, turned off, a wiped Mac) ages out of *Today* and *7 days* as v1's rows do. For a 7-day window, say: `end = CASE WHEN julianday(date('now')) - julianday(device.today) <= 1 THEN device.today ELSE date('now') END`, then `WHERE row.day BETWEEN date(end, '-6 days') AND end … GROUP BY member`. One member's week can span time zones that way and still be one `GROUP BY`; the indexes and the exact SQL are `tosun-bar-server`'s.
 
 **Standings, counted when days change.** That `GROUP BY` runs when a standing can change, never on a read, and its sums are kept: a member's total per period and per provider, and over every provider. A standing can change only when:
 - **a device uploads** (its rows and its `today` move): that member's standings are counted again, in the same transaction as the upload, from their own last 31 days, the only ones a period can hold;
@@ -606,11 +606,11 @@ CryptoKit's Ed25519 signatures are randomised, so the shared vectors are **verif
 
 ## 6 · Privacy
 
-The second destination after Notify! that sends ClaudeBar's own state outward, so the same rules apply, stated plainly:
+The second destination after Notify! that sends Tosun Bar's own state outward, so the same rules apply, stated plainly:
 
 - **What leaves a device:** the username, and per shared provider per day four token counts. No cost, no model names, no projects, no paths, no prompts, no account email. Devices change none of this: the hash of a Mac's hardware UUID that spots a copied key stays on the device (§2a). To join or be added, a device also sends its public key and its label (below), and every request names the app and its version (`X-Client`, §5); none of these is usage, and none reaches the board.
 - **What a device is called** is a label the person types when it joins or is added, filled in with the Mac's model ("MacBook Pro", "Mac mini"), which they can change. Never the computer's name, which is often a person's ("Jane's MacBook Pro"). The model comes from the `product-name` on the I/O Registry's device-tree `product` node on Apple silicon ("MacBook Pro (14-inch, 2021)"), with the parenthetical dropped. On an Intel Mac it comes from `IOPlatformExpertDevice`'s `model` ("MacBookPro16,1"), its family mapped to a name ("MacBook Pro"). When neither can be read, the label is "Mac". On Windows the label is "Windows PC": the model Windows reports is no label, since a self-built PC reports its motherboard ("Z790 UD AC"), so it isn't read; neither is the computer's name or the machine GUID. Only the member's own devices past their first week see it on `/me`, as they see each device's rows; the board shows only the sum.
-- **Where it goes:** a Cloudflare Worker run by tddworks, and from there to a public page if visible.
+- **Where it goes:** a Cloudflare Worker run by the upstream maintainer, and from there to a public page if visible.
 - **Off by default.** Nothing is sent until the user joins, and only for providers they tick.
 - **A profile link is optional, and only a handle.** A member may add one X, Instagram or GitHub handle; the address is always built from the platform's own base, never typed. It is not verified, and every place it shows says so.
 - **The globe is opt-in, and only a country.** With *Show my country on the globe* on, the server keeps the two-letter country Cloudflare's edge sees the request that turned it on come from, once: later requests don't change it, or a VPN's exit would move the member from call to call; the Mac sends no location and asks for none. Never a city, coordinates or the IP. Publicly a country is named from its first member; its members and tokens are totalled only where at least three are, and the web board's tokens-on-the-globe figure adds up only those totals, never a number that, less the shown ones, would be one member's own. Turning it off forgets the country at once.
@@ -634,7 +634,7 @@ The server's own threat model (rate limits, caching, moderation, logging) is in 
 
 A destination, not a provider, so it sits beside Notify! (AGENTS.md: destinations get standalone repositories, never under `ProviderSettingsRepository`).
 
-Its code is the `Leaderboard` module of the package that also builds on Windows, so ClaudeBar for Windows counts and signs a day with the same code as the Mac ([MODULAR_DESIGN §10](../../architecture/MODULAR_DESIGN.md#10--one-package-three-platforms)).
+Its code is the `Leaderboard` module of the package that also builds on Windows, so Tosun Bar for Windows counts and signs a day with the same code as the Mac ([MODULAR_DESIGN §10](../../architecture/MODULAR_DESIGN.md#10--one-package-three-platforms)).
 
 ```
 ┌──────────────────────────────────────────── THIS MAC (Swift) ─────────────────────────────────────────────┐
@@ -661,7 +661,7 @@ Its code is the `Leaderboard` module of the package that also builds on Windows,
 │   LeaderboardHTTPClient (NetworkClient) · KeychainSigningKeyStore (+ UserDefaults fallback)             │
 │   macOS/IOKitMachineIdentity: the Mac's model and hardware UUID from the I/O Registry                    │
 │   Windows/CredentialManagerSigningKeyStore · WindowsMachineIdentity ("Windows PC")                       │
-│   JSONSettingsRepository: leaderboard.* keys in ~/.claudebar/settings.json                               │
+│   JSONSettingsRepository: leaderboard.* keys in ~/.tosun-bar/settings.json                               │
 └───────────────────────────────────────────────────────────────┼──────────────────────────────────────────┘
                                           HTTPS, Ed25519-signed │
 ┌──────────────────────────── Leaderboard server (private: tddworks/claudebar-server) ──────────────────────┐
@@ -718,13 +718,13 @@ Test-first slices, each green on its own. Slices 1–18 are built: 11 and 16 on 
 
 16. **Worker: standings counted when days change** (in `tddworks/claudebar-server`). Pins: the board, *Your rank* and the globe answer exactly what counting every row on each read answered, for members with several devices in different time zones, hidden, suspended and tied; an upload, and deleting a removed device's days, show at once; a device that stopped uploading ages out on the next UTC day without anyone uploading; a board read, *Your rank* and an upload each read a bounded number of rows however many days are stored.
 17. **A board as last read** (`Board`, with `Board.Member` in place of `Standing` and no `BoardView`: a board is named by its period and provider). Pins: `members` is `nil` before the first read; a read keeps `members` and `you` together; `you` is `nil` when not ranked while `members` is not; a board asks the server for its own period and provider; a second read replaces both; a failed read keeps both and sets `failure`, and the next good one clears it. The tab draws `leaderboard.board` and keeps nothing, so reopening the popover or picking a board back shows its last answer at once.
-18. **An earlier day that appears or grows** ([§2a](#an-earlier-day-that-appears-or-grows), [#680](https://github.com/tddworks/ClaudeBar/issues/680)), in `LeaderboardUploaderTests` with a faked `TokenLogs` and clock, each day reaching the upload with its whole total. Pins: a provider shared after the first upload sends its earlier days once; a login added after it, with last week's days, sends them once, summed with the provider's other login; a day older than the last upload, first seen after it, goes; yesterday growing after the upload moved to today (a session across midnight) goes again with its new total; a device asleep for days sends from `lastUpload`'s day as before, and no earlier day that didn't grow; an unchanged earlier day isn't sent again, and an hour with nothing new is still skipped; an earlier day that shrank isn't sent, and goes again only once it grows past the total the server took; a day leaves `sent` two days after it leaves the 30, and one a move to a zone behind brings back into the 30, now reading 50 where the server took 100, isn't sent; a refused day isn't recorded as sent and keeps its retry, and is recorded once taken; a refused earlier day that now reads below what the server took (100 taken, 150 refused, 50 read) isn't sent and leaves `refused`; a failed upload records nothing; an upload that comes back after leaving and joining again, taken or answered `401`, records and forgets nothing in the new membership, whose first upload still sends its 30 days; a record without `sent` sends nothing extra on its first upload and holds the days before `lastUpload`'s day, so a held day the server holds at 100, read at 50 and then 60, is never sent, while a day after the cut that grows goes; a held day goes again when refused; leaving and joining again sends 30 days and holds nothing; *Make this Mac its own device* holds the days before the copied `lastUpload`'s day, so one growing on this Mac from 100 to 110 isn't sent and the server never counts 210. `JSONSettingsRepository` keeps `sent` and `heldBefore` across launches, an empty `sent` apart from none.
+18. **An earlier day that appears or grows** ([§2a](#an-earlier-day-that-appears-or-grows), [#680](https://github.com/tanguc/tosun-bar/issues/680)), in `LeaderboardUploaderTests` with a faked `TokenLogs` and clock, each day reaching the upload with its whole total. Pins: a provider shared after the first upload sends its earlier days once; a login added after it, with last week's days, sends them once, summed with the provider's other login; a day older than the last upload, first seen after it, goes; yesterday growing after the upload moved to today (a session across midnight) goes again with its new total; a device asleep for days sends from `lastUpload`'s day as before, and no earlier day that didn't grow; an unchanged earlier day isn't sent again, and an hour with nothing new is still skipped; an earlier day that shrank isn't sent, and goes again only once it grows past the total the server took; a day leaves `sent` two days after it leaves the 30, and one a move to a zone behind brings back into the 30, now reading 50 where the server took 100, isn't sent; a refused day isn't recorded as sent and keeps its retry, and is recorded once taken; a refused earlier day that now reads below what the server took (100 taken, 150 refused, 50 read) isn't sent and leaves `refused`; a failed upload records nothing; an upload that comes back after leaving and joining again, taken or answered `401`, records and forgets nothing in the new membership, whose first upload still sends its 30 days; a record without `sent` sends nothing extra on its first upload and holds the days before `lastUpload`'s day, so a held day the server holds at 100, read at 50 and then 60, is never sent, while a day after the cut that grows goes; a held day goes again when refused; leaving and joining again sends 30 days and holds nothing; *Make this Mac its own device* holds the days before the copied `lastUpload`'s day, so one growing on this Mac from 100 to 110 isn't sent and the server never counts 210. `JSONSettingsRepository` keeps `sent` and `heldBefore` across launches, an empty `sent` apart from none.
 
 Each user-visible slice adds its CHANGELOG line; the feature's `README.md` lands with slice 8.
 
 ## 9 · Open questions
 
-- ~~**More than one Mac per username?**~~ Yes: several devices per member, each with its own key, added by a code another device approves ([§2a](#2a--devices-one-member-several-machines)). Asked in [#507](https://github.com/tddworks/ClaudeBar/issues/507).
+- ~~**More than one Mac per username?**~~ Yes: several devices per member, each with its own key, added by a code another device approves ([§2a](#2a--devices-one-member-several-machines)). Asked in [#507](https://github.com/tanguc/tosun-bar/issues/507).
 - **Losing the key.** With a second device past its first week it's a device to remove and one to approve (§2a). With one, a reinstall or a lost Keychain item still locks a member out of their name: a recovery code shown once at join, or a manual reset by an admin?
 - **A key that can't be copied.** Today the key migrates with the account (§2a), and the hardware UUID check answers that. A `ThisDeviceOnly` item in the data protection keychain wouldn't migrate ([Apple](https://developer.apple.com/documentation/security/ksecattraccessibleafterfirstunlockthisdeviceonly)). That keychain needs a provisioning profile ([TN3137](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains)), which the Mac App Store build has and the Developer ID build doesn't. Worth a Developer ID profile, or is detection enough?
 - **Same logs on two devices, a follow-up.** The devices core leaves days two devices read from the same logs counted twice, bounded by the cap (§2a). Each of these is a feature of its own, for after the core:

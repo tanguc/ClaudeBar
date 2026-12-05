@@ -22,7 +22,7 @@ The answer has to come from the usage the app already reads, not from a second
 tracking system. Today, per login:
 
 - A recorded **day** (`DailyUsageStat`, kept by the `DayLedger` in
-  `~/.claudebar/usage-history/<login>.json`) carries its date, its tokens by
+  `~/.tosun-bar/usage-history/<login>.json`) carries its date, its tokens by
   kind, its cost, its working time, its sessions — and `lines`, one line per
   model. **It names no project.**
 - A **record** (`LogRecord`, the reader's one shape, not persisted) carries a
@@ -60,7 +60,7 @@ ByProject(of: year, in: unit).parts                // "where did my usage go"
 
 A project is **named at aggregation, once**: the last path component of the
 working directory, so the ledger holds *marron*, never
-`/Users/you/orca/workspaces/ClaudeBar/marron`. Two directories that share a
+`/Users/you/orca/workspaces/TosunBar/marron`. Two directories that share a
 last component read as one project — the honest price of a name a person can
 read; the unnamed part is the records whose log wrote no directory at all.
 
@@ -158,7 +158,7 @@ page's to word, as the mix's is.
 
 ## 7 · Considered, rejected, and deferred
 
-- **A second tracking system** (ClaudeBar watches `git` or the terminal's
+- **A second tracking system** (Tosun Bar watches `git` or the terminal's
   cwd). Rejected: the logs already hold the answer for the tool that matters;
   the shape's one word is the whole of the capture.
 - **Naming in the reader** (the reader emits names, not paths). Rejected: the

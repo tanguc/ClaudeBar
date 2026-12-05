@@ -1,10 +1,10 @@
 ---
-description: Join the ClaudeBar Leaderboard with a username, share daily token totals from Claude, Codex, Mistral, Oh My Pi or OpenCode, and see your rank. Use when joining, changing what you share, or leaving.
+description: Join the Tosun Bar Leaderboard with a username, share daily token totals from Claude, Codex, Mistral, Oh My Pi or OpenCode, and see your rank. Use when joining, changing what you share, or leaving.
 ---
 
 # Leaderboard
 
-Rank your AI coding token usage against other ClaudeBar users. You join with a username, choose which providers to share, and ClaudeBar uploads your daily token totals every hour. It's off until you join.
+Rank your AI coding token usage against other Tosun Bar users. You join with a username, choose which providers to share, and Tosun Bar uploads your daily token totals every hour. It's off until you join.
 
 Contributors: [design.md](design.md).
 
@@ -21,7 +21,7 @@ Never prompts, file names, projects, costs, model names or your account email. E
 
 ## Which providers
 
-Providers whose logs ClaudeBar reads for daily usage can be shared:
+Providers whose logs Tosun Bar reads for daily usage can be shared:
 
 | Provider | Read from |
 |---|---|
@@ -35,7 +35,7 @@ Quota-only providers (Gemini, Copilot, Cursor and the rest) report percentages, 
 
 ## Joining
 
-1. Open the ClaudeBar menu and pick the **Leaderboard** pill, first in the row of tabs. (The menu still opens on your first provider.)
+1. Open the Tosun Bar menu and pick the **Leaderboard** pill, first in the row of tabs. (The menu still opens on your first provider.)
 2. Type a username: 3–20 letters, numbers, `-` or `_`. It's shown publicly.
 3. Tick the providers to share, and open **Exactly what gets uploaded** if you want to check.
 4. Press **Join leaderboard**. Your last 30 days are uploaded straight away.
@@ -65,9 +65,9 @@ The image is drawn on your Mac in the theme you use, Platformer, Pop, Dark or an
 
 | Setting | Does |
 |---|---|
-| **Leaderboard in ClaudeBar** | Off hides the Leaderboard tab and uploads nothing. See [Turning it off](#turning-it-off) |
+| **Leaderboard in Tosun Bar** | Off hides the Leaderboard tab and uploads nothing. See [Turning it off](#turning-it-off) |
 | **Username → Rename** | Takes a new name if it's free |
-| **Show me on the web board** | Off keeps you ranked only in your own ClaudeBar |
+| **Show me on the web board** | Off keeps you ranked only in your own TosunBar |
 | **Profile link** | One handle on X, Instagram or GitHub, shown as an icon after your name on the board. Not verified. **Remove** takes it off |
 | **Show my country on the globe** | Puts your country on the web board's globe. Its tokens show once three members there opt in. Off forgets it at once |
 | **Shared providers** | Stops or starts uploads per provider. Starting one sends its last 30 days. A day that grows after it was uploaded, from a login added or a session past midnight, goes again with its new total. Days already uploaded stay until you leave |
@@ -77,7 +77,7 @@ The image is drawn on your Mac in the theme you use, Platformer, Pop, Dark or an
 
 ## Turning it off
 
-Don't want the Leaderboard at all? Turn **Leaderboard in ClaudeBar** off in **Settings → Leaderboard**, or pick **Not for me · hide Leaderboard** under the join form. The tab goes away and nothing is uploaded.
+Don't want the Leaderboard at all? Turn **Leaderboard in Tosun Bar** off in **Settings → Leaderboard**, or pick **Not for me · hide Leaderboard** under the join form. The tab goes away and nothing is uploaded.
 
 Already joined? **Turn off ▾**, under the board in the Leaderboard tab, offers:
 
@@ -93,15 +93,15 @@ Add one place people on the board can find you: an **X**, **Instagram** or **Git
 
 ## The globe
 
-The web board's globe shows where ClaudeBar is used, by country, from members who opted in. Turn it on when you join, from the **New** card in the Leaderboard tab, or in **Settings → Leaderboard**. The tab's **🌍 Members in N countries** line opens it. Once you're on it, that line names your country; the **eye** next to it shows it as `🌍 ••` for screen shares, like the eye that masks account emails, and **Turn off ▾ → My country on the globe** takes you off the globe.
+The web board's globe shows where Tosun Bar is used, by country, from members who opted in. Turn it on when you join, from the **New** card in the Leaderboard tab, or in **Settings → Leaderboard**. The tab's **🌍 Members in N countries** line opens it. Once you're on it, that line names your country; the **eye** next to it shows it as `🌍 ••` for screen shares, like the eye that masks account emails, and **Turn off ▾ → My country on the globe** takes you off the globe.
 
 ## Gotchas
 
 - **On a VPN?** Your country is taken once, when you turn the globe on, so a VPN's country then is the one kept. To change it, turn **Show my country on the globe** off and on again without the VPN.
 
-- **"That username is taken."** Names are unique ignoring case, and names that would read as official (`admin`, `claudebar`, `anthropic`…) are reserved.
+- **"That username is taken."** Names are unique ignoring case, and names that would read as official (`admin`, `tosun-bar`, `anthropic`…) are reserved.
 - **"This Mac's clock is more than five minutes off."** Uploads are signed with the time. Fix the clock in System Settings → General → Date & Time.
 - **Reinstalled, or your Keychain was reset?** The key is gone. With another Mac on your name, remove the old entry from it and add this Mac again. With none, join again with a new name; ask on GitHub to have the old one removed.
-- **A locally built ClaudeBar** can't use the Keychain, so the key is kept in the app's preferences instead, as Notify!'s token is.
+- **A locally built Tosun Bar** can't use the Keychain, so the key is kept in the app's preferences instead, as Notify!'s token is.
 - **The board ranks by total tokens**, cache reads included, so cache-heavy Claude use counts a lot. Totals are self-reported; nothing rides on them.
-- **A day missing from your total?** The board leaves out a day that is over its daily cap, too old or in the future, and keeps your other days. ClaudeBar sends that day again with each upload until the board takes it or it's 30 days old.
+- **A day missing from your total?** The board leaves out a day that is over its daily cap, too old or in the future, and keeps your other days. Tosun Bar sends that day again with each upload until the board takes it or it's 30 days old.
