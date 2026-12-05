@@ -83,14 +83,6 @@ public protocol AppSettingsRepository: Sendable {
     func popoverTitle() -> String
     func setPopoverTitle(_ title: String)
 
-    /// Your country on the Leaderboard globe shows as `🌍 ••` in the popover.
-    func hideLeaderboardCountry() -> Bool
-    func setHideLeaderboardCountry(_ hide: Bool)
-
-    /// Your Leaderboard username shows as `@i•••` in the popover.
-    func hideLeaderboardName() -> Bool
-    func setHideLeaderboardName(_ hide: Bool)
-
     /// Text size for the popover; one of `PopoverTextSize`'s raw values.
     func popoverTextSize() -> String
     func setPopoverTextSize(_ size: String)

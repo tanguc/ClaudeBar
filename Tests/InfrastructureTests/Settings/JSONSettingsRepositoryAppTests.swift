@@ -309,26 +309,6 @@ struct JSONSettingsRepositoryAppTests {
         #expect(reopened.popoverTitle() == "  Acme AI Desk ")
     }
 
-    @Test
-    func `should show the person's globe country until hidden, and keep it hidden`() {
-        let (repo, dir) = makeRepository()
-        defer { cleanup(dir) }
-
-        #expect(repo.hideLeaderboardCountry() == false)
-        repo.setHideLeaderboardCountry(true)
-        #expect(repo.hideLeaderboardCountry() == true)
-    }
-
-    @Test
-    func `should show the person's leaderboard name until hidden, and keep it hidden`() {
-        let (repo, dir) = makeRepository()
-        defer { cleanup(dir) }
-
-        #expect(repo.hideLeaderboardName() == false)
-        repo.setHideLeaderboardName(true)
-        #expect(repo.hideLeaderboardName() == true)
-    }
-
     // MARK: - Usage sections
 
     @Test

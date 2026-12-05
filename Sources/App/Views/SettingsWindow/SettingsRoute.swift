@@ -1,7 +1,6 @@
 import Observation
 
-/// A request to open Settings on one pane, from outside the window: the
-/// popover's *Leave and delete my data…* opens it on Leaderboard.
+/// A request to open Settings on one pane, from outside the window.
 @MainActor
 @Observable
 final class SettingsRoute {

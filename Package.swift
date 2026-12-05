@@ -47,12 +47,11 @@ let package = Package(
     name: "TosunBarKit",
     platforms: [.macOS(.v15)],
     products: [
-        .library(name: "TosunBarKit", targets: ["Quotas", "Diagnostics", "DataSources", "Providers", "Leaderboard", "Monitoring", "AWSClients"]),
+        .library(name: "TosunBarKit", targets: ["Quotas", "Diagnostics", "DataSources", "Providers", "Monitoring", "AWSClients"]),
         .library(name: "Quotas", targets: ["Quotas"]),
         .library(name: "Diagnostics", targets: ["Diagnostics"]),
         .library(name: "DataSources", targets: ["DataSources"]),
         .library(name: "Providers", targets: ["Providers"]),
-        .library(name: "Leaderboard", targets: ["Leaderboard"]),
         .library(name: "Monitoring", targets: ["Monitoring"]),
         .library(name: "AWSClients", targets: ["AWSClients"]),
     ],
@@ -144,23 +143,6 @@ let package = Package(
             swiftSettings: mocking
         ),
 
-        // Leaderboard — the membership, its days and their signing, the board as last read,
-        // and the ports for the board's server and where the key is kept. `vectors.json`,
-        // which the server shares, is read by the tests from beside them.
-        .target(
-            name: "Leaderboard",
-            dependencies: ["Quotas", "Diagnostics", "DataSources", mockable, crypto],
-            path: "Modules/Leaderboard/Sources",
-            swiftSettings: mocking
-        ),
-        .testTarget(
-            name: "LeaderboardTests",
-            dependencies: ["Leaderboard", "DataSources", "Quotas", mockable, crypto],
-            path: "Modules/Leaderboard/Tests",
-            exclude: ["vectors.json"],
-            swiftSettings: mocking
-        ),
-
         // Monitoring — QuotaMonitor: refreshes, the background loop and its cadence, the
         // status of each login and product under the policy, and the tabs. Above Providers,
         // below everything that follows a refresh (Alerting, the menu bar).
@@ -180,17 +162,16 @@ let package = Package(
 )
 #else
 // What builds on Windows and Linux today (§10 phases 0–2 and 6, and phase 5's Monitoring):
-// Quotas, Diagnostics, DataSources, Providers, Leaderboard and Monitoring. SwiftTerm's core
+// Quotas, Diagnostics, DataSources, Providers and Monitoring. SwiftTerm's core
 // builds everywhere and carries the Terminal port; SweetCookieKit and the AWS SDK are the Mac's.
 let package = Package(
     name: "TosunBarKit",
     products: [
-        .library(name: "TosunBarKit", targets: ["Quotas", "Diagnostics", "DataSources", "Providers", "Leaderboard", "Monitoring"]),
+        .library(name: "TosunBarKit", targets: ["Quotas", "Diagnostics", "DataSources", "Providers", "Monitoring"]),
         .library(name: "Quotas", targets: ["Quotas"]),
         .library(name: "Diagnostics", targets: ["Diagnostics"]),
         .library(name: "DataSources", targets: ["DataSources"]),
         .library(name: "Providers", targets: ["Providers"]),
-        .library(name: "Leaderboard", targets: ["Leaderboard"]),
         .library(name: "Monitoring", targets: ["Monitoring"]),
     ],
     dependencies: [
@@ -243,19 +224,6 @@ let package = Package(
             name: "ProvidersTests",
             dependencies: ["Providers", "DataSources", "Quotas", "CSQLite", mockable, crypto],
             path: "Modules/Providers/Tests",
-            swiftSettings: mocking
-        ),
-        .target(
-            name: "Leaderboard",
-            dependencies: ["Quotas", "Diagnostics", "DataSources", mockable, crypto],
-            path: "Modules/Leaderboard/Sources",
-            swiftSettings: mocking
-        ),
-        .testTarget(
-            name: "LeaderboardTests",
-            dependencies: ["Leaderboard", "DataSources", "Quotas", mockable, crypto],
-            path: "Modules/Leaderboard/Tests",
-            exclude: ["vectors.json"],
             swiftSettings: mocking
         ),
         .target(

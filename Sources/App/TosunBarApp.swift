@@ -65,7 +65,6 @@ struct TosunBarApp: App {
     /// Publishes quota state to a linked Notify! device. Comes up and goes down
     /// with `notify.enabled`; does nothing until a device is linked.
     private let notifyDriver: NotifyPublishDriver
-    private let leaderboard: AppLeaderboard
     /// *WEEKLY RECAP*'s ranges across the lineup, read by the All page.
     private let recaps: Recaps
 
@@ -255,10 +254,6 @@ struct TosunBarApp: App {
         )
         notifyDriver.start()
 
-        // Uploads only once the user joined; until then it reads nothing.
-        leaderboard = AppLeaderboard(monitor: monitor)
-        leaderboard.start()
-
         // Start hook server if hooks are enabled
         if settingsRepository.isHookEnabled() {
             // Reconcile installed hooks so newly-added events (e.g.
@@ -444,14 +439,14 @@ struct TosunBarApp: App {
         MenuBarExtra {
             Group {
                 #if ENABLE_SPARKLE
-                MenuContentView(monitor: monitor, sessionMonitor: sessionMonitor, sessionFocus: sessionFocus, notifications: notifications, leaderboard: leaderboard, recaps: recaps, onClose: { isMenuPresented = false }) { enabled in
+                MenuContentView(monitor: monitor, sessionMonitor: sessionMonitor, sessionFocus: sessionFocus, notifications: notifications, recaps: recaps, onClose: { isMenuPresented = false }) { enabled in
                         if enabled { startHookServer() } else { stopHookServer() }
                     }
                     .appThemeProvider(themeModeId: settings.themeMode)
                     .environment(\.popoverTextSize, settings.popoverTextSize)
                     .environment(\.sparkleUpdater, sparkleUpdater)
                 #else
-                MenuContentView(monitor: monitor, sessionMonitor: sessionMonitor, sessionFocus: sessionFocus, notifications: notifications, leaderboard: leaderboard, recaps: recaps, onClose: { isMenuPresented = false }) { enabled in
+                MenuContentView(monitor: monitor, sessionMonitor: sessionMonitor, sessionFocus: sessionFocus, notifications: notifications, recaps: recaps, onClose: { isMenuPresented = false }) { enabled in
                         if enabled { startHookServer() } else { stopHookServer() }
                     }
                     .appThemeProvider(themeModeId: settings.themeMode)
@@ -496,7 +491,7 @@ struct TosunBarApp: App {
         Window("Tosun Bar Settings", id: "settings") {
             Group {
                 #if ENABLE_SPARKLE
-                SettingsWindowView(monitor: monitor, notifyDriver: notifyDriver, leaderboard: leaderboard, onHookSettingsChanged: { enabled in
+                SettingsWindowView(monitor: monitor, notifyDriver: notifyDriver, onHookSettingsChanged: { enabled in
                     if enabled { startHookServer() } else { stopHookServer() }
                 }, onLocalAPISettingsChanged: { enabled in
                     if enabled { startLocalAPI() } else { stopLocalAPI() }
@@ -504,7 +499,7 @@ struct TosunBarApp: App {
                 .appThemeProvider(themeModeId: settings.themeMode)
                 .environment(\.sparkleUpdater, sparkleUpdater)
                 #else
-                SettingsWindowView(monitor: monitor, notifyDriver: notifyDriver, leaderboard: leaderboard, onHookSettingsChanged: { enabled in
+                SettingsWindowView(monitor: monitor, notifyDriver: notifyDriver, onHookSettingsChanged: { enabled in
                     if enabled { startHookServer() } else { stopHookServer() }
                 }, onLocalAPISettingsChanged: { enabled in
                     if enabled { startLocalAPI() } else { stopLocalAPI() }

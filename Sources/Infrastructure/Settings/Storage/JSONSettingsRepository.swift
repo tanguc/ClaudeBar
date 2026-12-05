@@ -219,22 +219,6 @@ public final class JSONSettingsRepository:
         store.write(value: title, key: "app.popoverTitle")
     }
 
-    public func hideLeaderboardCountry() -> Bool {
-        store.read(key: "app.hideLeaderboardCountry") ?? false
-    }
-
-    public func setHideLeaderboardCountry(_ hide: Bool) {
-        store.write(value: hide, key: "app.hideLeaderboardCountry")
-    }
-
-    public func hideLeaderboardName() -> Bool {
-        store.read(key: "app.hideLeaderboardName") ?? false
-    }
-
-    public func setHideLeaderboardName(_ hide: Bool) {
-        store.write(value: hide, key: "app.hideLeaderboardName")
-    }
-
     public func popoverTextSize() -> String {
         store.read(key: "app.popoverTextSize") ?? "medium"
     }
@@ -901,72 +885,6 @@ extension JSONSettingsRepository: MultiAccountSettingsRepository {
             return nil
         }
         return config
-    }
-}
-
-// MARK: - LeaderboardSettingsRepository
-
-// A destination's own namespace, `leaderboard.*`, beside `notify.*`. The
-// private key is not here: the `Leaderboard` module's `SigningKeyStore` keeps it.
-extension JSONSettingsRepository: LeaderboardSettingsRepository {
-    /// The membership kept as `leaderboard.*`; `nil` when not joined.
-    public func leaderboardRecord() -> LeaderboardRecord? {
-        guard let username: String = store.read(key: "leaderboard.username") else { return nil }
-        let lastUpload: Double? = store.read(key: "leaderboard.lastUpload")
-        return LeaderboardRecord(
-            username: username,
-            sharing: store.read(key: "leaderboard.sharing") ?? [],
-            visible: store.read(key: "leaderboard.visible") ?? true,
-            lastUpload: lastUpload.map(Date.init(timeIntervalSince1970:)),
-            sharesCountry: store.read(key: "leaderboard.sharesCountry") ?? false,
-            globeHintDismissed: store.read(key: "leaderboard.globeHintDismissed") ?? false,
-            link: (store.read(key: "leaderboard.linkPlatform") as String?)
-                .flatMap(ProfileLink.Platform.init(rawValue:))
-                .flatMap { platform in (store.read(key: "leaderboard.linkHandle") as String?).flatMap { ProfileLink(platform: platform, handle: $0) } },
-            refused: (store.read(key: "leaderboard.refused") as [[String: String]]? ?? []).compactMap { day in
-                guard let provider = day["provider"], let date = day["day"], let reason = day["reason"] else { return nil }
-                return RefusedDay(provider: provider, day: date, reason: reason)
-            },
-            shownDevices: store.read(key: "leaderboard.shownDevices") ?? [],
-            machine: store.read(key: "leaderboard.machine"),
-            addedAsDevice: store.read(key: "leaderboard.addedAsDevice") ?? false,
-            // `{provider: {day: total}}`; absent for a record from before it was kept.
-            sent: (store.read(key: "leaderboard.sent") as [String: [String: Int]]?).map { providers in
-                providers.flatMap { provider, days in days.map { SentDay(provider: provider, day: $0.key, total: $0.value) } }
-            },
-            heldBefore: store.read(key: "leaderboard.heldBefore")
-        )
-    }
-
-    public func isLeaderboardOn() -> Bool {
-        store.read(key: "leaderboard.on") ?? true
-    }
-
-    public func setLeaderboardOn(_ on: Bool) {
-        store.write(value: on, key: "leaderboard.on")
-    }
-
-    /// Writes the membership as `leaderboard.*`; `nil` removes every key of it.
-    public func saveLeaderboardRecord(_ record: LeaderboardRecord?) {
-        store.write(value: record?.username, key: "leaderboard.username")
-        store.write(value: record?.sharing, key: "leaderboard.sharing")
-        store.write(value: record?.visible, key: "leaderboard.visible")
-        store.write(value: record?.lastUpload?.timeIntervalSince1970, key: "leaderboard.lastUpload")
-        store.write(value: record?.sharesCountry, key: "leaderboard.sharesCountry")
-        store.write(value: record?.globeHintDismissed, key: "leaderboard.globeHintDismissed")
-        store.write(value: record?.link?.platform.rawValue, key: "leaderboard.linkPlatform")
-        store.write(value: record?.link?.handle, key: "leaderboard.linkHandle")
-        let refused = record?.refused.map { ["provider": $0.provider, "day": $0.day, "reason": $0.reason] }
-        store.write(value: refused?.isEmpty == false ? refused : nil, key: "leaderboard.refused")
-        store.write(value: record?.shownDevices.isEmpty == false ? record?.shownDevices : nil, key: "leaderboard.shownDevices")
-        store.write(value: record?.machine, key: "leaderboard.machine")
-        store.write(value: record?.addedAsDevice == true ? true : nil, key: "leaderboard.addedAsDevice")
-        // Written even when empty: a record without it is one from before it was kept.
-        let sent = record?.sent.map { days in
-            Dictionary(grouping: days, by: \.provider).mapValues { Dictionary($0.map { ($0.day, $0.total) }, uniquingKeysWith: max) }
-        }
-        store.write(value: sent, key: "leaderboard.sent")
-        store.write(value: record?.heldBefore, key: "leaderboard.heldBefore")
     }
 }
 

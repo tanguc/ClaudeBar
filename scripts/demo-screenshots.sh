@@ -10,8 +10,7 @@
 #   Copilot      — premium requests
 #
 # Each one is a custom provider wearing the built-in's name, icon and colours,
-# fed by a local stub server, so nothing reaches a real CLI or API. The
-# Leaderboard tab still reads the live public board: don't screenshot it.
+# fed by a local stub server, so nothing reaches a real CLI or API.
 # Your real ~/.tosun-bar, Keychain and CLIs are never touched.
 #
 # Usage: scripts/demo-screenshots.sh [path/to/TosunBar.app] [theme]

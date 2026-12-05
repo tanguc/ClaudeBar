@@ -38,7 +38,6 @@ struct MenuContentView: View {
     let sessionMonitor: SessionMonitor
     let sessionFocus: SessionFocus
     let notifications: Notifications
-    let leaderboard: AppLeaderboard
     /// *WEEKLY RECAP*'s two weeks, read with the All page.
     let recaps: Recaps
     /// Closes the popover (Escape). The presentation binding lives on the App.
@@ -79,20 +78,18 @@ struct MenuContentView: View {
     /// Logins hidden by the account chips — the page's filter, never a pause.
     // fork: the account each product tab shows in detail, by tab id
     @State private var focusedAccountIds: [String: String] = [:]
-    /// The page under the pills: All, the Leaderboard, or the selected provider.
+    /// The page under the pills: All or the selected provider.
     @State private var page: PopoverPage = .provider
 
     /// Every provider in the lineup as a card, for the All page.
     private var overview: Overview { Overview(monitor) }
 
-    /// The page that can be shown — All needs two providers, the Leaderboard
-    /// needs to be on; otherwise the provider.
+    /// The page that can be shown — All needs two providers; otherwise the provider.
     private var shownPage: PopoverPage {
-        page.shown(allOffered: overview.isOffered, leaderboardOn: leaderboard.membership.isOn)
+        page.shown(allOffered: overview.isOffered, leaderboardOn: false)
     }
 
     private var showsAll: Bool { shownPage == .all }
-    private var showsLeaderboard: Bool { shownPage == .leaderboard }
 
     /// The currently selected provider ID (from monitor, which is @Observable)
     private var selectedProviderId: String {
@@ -166,7 +163,7 @@ struct MenuContentView: View {
                 // or the popover reopens, so a newly selected provider and
                 // every open start at the top instead of inheriting the
                 // previous scroll offset.
-                .id("\(showsAll ? "all" : showsLeaderboard ? "leaderboard" : monitor.selectedProviderId)-\(openCount)")
+                .id("\(showsAll ? "all" : monitor.selectedProviderId)-\(openCount)")
 
                 // Bottom Action Bar
                 actionBar
@@ -195,13 +192,6 @@ struct MenuContentView: View {
                 }
             }
 
-            // Share my rank
-            if let card = leaderboard.sharing {
-                RankShareOverlay(card: card, monitor: monitor) {
-                    withAnimation(.easeInOut(duration: 0.2)) { leaderboard.stopSharing() }
-                }
-            }
-
             // Share Pass Error Overlay
             if let guestPasses, let passError = guestPasses.error {
                 SharePassErrorOverlay(message: passError.localizedDescription) {
@@ -211,20 +201,12 @@ struct MenuContentView: View {
                 }
             }
         }
-        // Turn off ▾, drawn above the button it opened from, outside the
-        // scroll view that would clip it.
-        .overlayPreferenceValue(TurnOffAnchorKey.self) { anchor in
-            if leaderboard.showsTurnOffMenu, let anchor {
-                turnOffMenu(above: anchor)
-            }
-        }
         .frame(width: popoverWidth)
         .fixedSize(horizontal: false, vertical: true)
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .onAppear {
             openCount += 1
             page = settings.popoverOpensOn.page(onOpening: page)
-            leaderboard.dismissOffNotice()
         }
         .background(TouchBarWindowAccessor())
         .background(keyboardShortcuts)
@@ -306,30 +288,6 @@ struct MenuContentView: View {
         popoverTextSize.popoverWidth
     }
 
-    // MARK: - Turn off ▾
-
-    /// The menu's card, just above the button, its right edge set in from
-    /// the board card's and the popover's so their outlines don't run into
-    /// its own; any click outside it closes it.
-    private func turnOffMenu(above anchor: Anchor<CGRect>) -> some View {
-        GeometryReader { proxy in
-            let button = proxy[anchor]
-            let trailing = min(button.maxX - 10, proxy.size.width - 30)
-            ZStack(alignment: .topLeading) {
-                Color.clear
-                    .contentShape(.rect)
-                    .onTapGesture { leaderboard.closeTurnOffMenu() }
-                TurnOffMenu(leaderboard: leaderboard) {
-                    SettingsRoute.shared.open(.leaderboard)
-                    openWindow(id: "settings")
-                    NSApp.activate(ignoringOtherApps: true)
-                }
-                .alignmentGuide(.leading) { $0[.trailing] - trailing }
-                .alignmentGuide(.top) { $0[.bottom] - (button.minY - 6) }
-            }
-        }
-    }
-
     // MARK: - Keyboard Shortcuts
 
     /// Shortcuts with no button of their own: Escape, ⌘0 for All and ⌘1–⌘9
@@ -358,9 +316,7 @@ struct MenuContentView: View {
 
     /// Escape backs out one level: an open overlay first, then the popover.
     private func handleEscape() {
-        if leaderboard.showsTurnOffMenu {
-            leaderboard.closeTurnOffMenu()
-        } else if showSharePass {
+        if showSharePass {
             withAnimation(.easeInOut(duration: 0.2)) {
                 showSharePass = false
             }
@@ -452,13 +408,12 @@ struct MenuContentView: View {
     }
 
     /// Refresh what's on screen — the selected provider, or every one in
-    /// the overview — and the leaderboard.
+    /// the overview.
     private func refreshNow() {
         // An explicit refresh is the moment a user who just installed a
         // CLI expects it to be picked up, so drop the cached lookups
         // instead of waiting for their TTL to lapse.
         BinaryLocator.invalidateCaches()
-        Task { await leaderboard.refresh() }
         if showsAll {
             Task {
                 await monitor.refreshAll()
@@ -471,8 +426,8 @@ struct MenuContentView: View {
 
     private var brandRow: some View {
         HStack(spacing: 12) {
-            // Custom Provider Icon - shows AppLogo on All and on the Leaderboard
-            // tab (neither is any one provider's), the provider icon otherwise.
+            // Custom Provider Icon - shows AppLogo on All (not any one
+            // provider's), the provider icon otherwise.
             // Avoid animation on provider icon to prevent constraint update loops in MenuBarExtra
             ZStack {
                 if shownPage != .provider, let logo = NSImage(named: "AppLogo") {
@@ -524,15 +479,13 @@ struct MenuContentView: View {
 
             Spacer()
 
-            // Status Badge: the provider's status, or on the Leaderboard tab the
-            // leaderboard's own — same pill, so the header never changes height.
+            // Status Badge: the provider's status, same pill on every page,
+            // so the header never changes height.
             // A score-line header has a ? block there instead, which refreshes
             // too: its status word is in the score line.
             if theme.headerStyle == .scoreLine {
                 QuestionBlockButton(isSyncing: isCurrentlyRefreshing, action: refreshNow)
                     .help("Refresh")
-            } else if showsLeaderboard {
-                leaderboardBadge
             } else {
                 statusBadge
             }
@@ -560,22 +513,6 @@ struct MenuContentView: View {
         // below: hidden, not removed, so the header keeps its height.
         return headerPill(text: statusText, color: statusColor, fill: fill, pulsing: selectedProviderBadge == .syncing)
             .opacity(selectedProviderBadge.showsBadge ? 1 : 0)
-    }
-
-    /// *NOT JOINED · RANKED · NOT UPLOADING · UPLOAD FAILED* — the Leaderboard tab's own pill.
-    private var leaderboardBadge: some View {
-        let membership = leaderboard.membership
-        let (text, color): (String, Color) = if !membership.isJoined {
-            ("NOT JOINED", theme.accentSecondary)
-        } else if membership.holdsCopiedKey {
-            // Nothing failed: it waits for the person to say what this Mac is.
-            ("NOT UPLOADING", theme.statusWarning)
-        } else if leaderboard.uploader.lastError != nil {
-            ("UPLOAD FAILED", theme.statusWarning)
-        } else {
-            ("RANKED", theme.statusHealthy)
-        }
-        return headerPill(text: text, color: color, fill: color, pulsing: leaderboard.uploader.isUploading)
     }
 
     /// The header's pill, in the theme's way: a pulse dot and a word.
@@ -637,20 +574,13 @@ struct MenuContentView: View {
     private var providerPills: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                // Leaderboard leads the row, but the popover still opens on
-                // the first provider: it shows only once it's picked.
-                // Gone while the Leaderboard is turned off.
-                // All leads, the Leaderboard follows, then a divider: the pages
-                // about every provider, then a pill per provider.
+                // All leads, then a divider: the page about every provider,
+                // then a pill per provider.
                 if overview.isOffered {
                     AllProvidersPill(isSelected: showsAll) { page = .all }
                         .help("All providers (⌘0)")
                 }
-                if leaderboard.membership.isOn {
-                    LeaderboardPill(isSelected: showsLeaderboard) { page = .leaderboard }
-                        .help("Leaderboard")
-                }
-                if overview.isOffered || leaderboard.membership.isOn {
+                if overview.isOffered {
                     PillDivider()
                 }
                 ForEach(Array(monitor.tabs.enumerated()), id: \.element.id) { index, tab in
@@ -760,14 +690,7 @@ struct MenuContentView: View {
 
     @ViewBuilder
     private var metricsContent: some View {
-        if let notice = leaderboard.offNotice {
-            LeaderboardOffNoticeCard(notice: notice) {
-                withAnimation(.easeInOut(duration: 0.2)) { leaderboard.turnOn() }
-            }
-        }
-        if showsLeaderboard {
-            LeaderboardPopoverView(leaderboard: leaderboard, monitor: monitor)
-        } else if showsAll {
+        if showsAll {
             allPage
                 .opacity(animateIn ? 1 : 0)
                 .animation(.easeOut(duration: 0.5).delay(0.2), value: animateIn)
@@ -1844,17 +1767,6 @@ struct PillDivider: View {
             .fill(theme.isOutlined ? theme.glassBorder : theme.textTertiary.opacity(0.5))
             .frame(width: theme.isOutlined ? 2.5 : 1.5, height: 16)
             .padding(.horizontal, 2)
-    }
-}
-
-/// The pill that opens the Leaderboard tab, styled as a provider's.
-struct LeaderboardPill: View {
-    let isSelected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        ProviderPill(providerId: "leaderboard", providerName: "Leaderboard", isSelected: isSelected, hasData: true,
-                     symbol: "trophy.fill", action: action)
     }
 }
 

@@ -13,8 +13,6 @@ struct SettingsWindowView: View {
     /// so a button press and the background publish cannot both start a tile.
     let notifyDriver: NotifyPublishDriver
 
-    let leaderboard: AppLeaderboard
-
     var onHookSettingsChanged: ((Bool) -> Void)?
 
     /// The Local API toggle's start/stop, run by the app even while other
@@ -118,8 +116,6 @@ struct SettingsWindowView: View {
             LocalAPIPane()
         case .notify:
             NotifyPane(monitor: monitor, driver: notifyDriver)
-        case .leaderboard:
-            LeaderboardPane(leaderboard: leaderboard, monitor: monitor)
         case .updates:
             UpdatesPane()
         case .logs:

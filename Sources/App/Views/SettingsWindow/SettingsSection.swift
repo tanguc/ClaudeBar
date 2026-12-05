@@ -12,7 +12,6 @@ enum SettingsSection: String, CaseIterable, Identifiable {
     case hooks
     case localAPI
     case notify
-    case leaderboard
     case updates
     case logs
     case about
@@ -29,7 +28,6 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .hooks: "Hooks"
         case .localAPI: "Local API"
         case .notify: "Notify!"
-        case .leaderboard: "Leaderboard"
         case .updates: "Updates"
         case .logs: "Logs"
         case .about: "About"
@@ -47,7 +45,6 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .hooks: ["claude code", "session", "install"]
         case .localAPI: ["mcp", "model context protocol", "localhost", "127.0.0.1", "server", "port", "api", "agent", "curl"]
         case .notify: ["iphone", "phone", "lock screen", "live activity", "widget", "gauge", "push", "device"]
-        case .leaderboard: ["rank", "username", "tokens", "share", "board", "compete", "hide", "disable", "turn off", "pause", "opt out"]
         case .updates: ["sparkle", "beta", "version", "check"]
         case .logs: ["log file", "debug", "report"]
         case .about: ["version", "github", "license"]
@@ -75,7 +72,6 @@ enum SettingsSection: String, CaseIterable, Identifiable {
         case .hooks: "antenna.radiowaves.left.and.right"
         case .localAPI: "server.rack"
         case .notify: "iphone.radiowaves.left.and.right"
-        case .leaderboard: "trophy.fill"
         case .updates: "arrow.down.circle.fill"
         case .logs: "doc.text.fill"
         case .about: "info.circle.fill"
@@ -102,7 +98,7 @@ enum SettingsSectionGroup: String, CaseIterable, Identifiable {
     var sections: [SettingsSection] {
         switch self {
         case .app: [.general, .appearance, .menuBar]
-        case .monitoring: [.providers, .syncAlerts, .hooks, .localAPI, .notify, .leaderboard]
+        case .monitoring: [.providers, .syncAlerts, .hooks, .localAPI, .notify]
         case .system: [.updates, .logs, .about]
         }
     }

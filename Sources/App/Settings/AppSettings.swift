@@ -202,22 +202,6 @@ public final class AppSettings {
         }
     }
 
-    /// Your country on the Leaderboard globe shows as `🌍 ••` in the popover,
-    /// for screen shares, the way *Hide account email* masks emails.
-    public var hideLeaderboardCountry: Bool {
-        didSet {
-            repository.setHideLeaderboardCountry(hideLeaderboardCountry)
-        }
-    }
-
-    /// Your Leaderboard username shows as `@i•••` in the popover, for screen
-    /// shares. Other members' names and Settings stay in full.
-    public var hideLeaderboardName: Bool {
-        didSet {
-            repository.setHideLeaderboardName(hideLeaderboardName)
-        }
-    }
-
     /// The popover's usage sections the person shows (Settings → General);
     /// each starts as `UsageSection.isShownByDefault` says.
     public private(set) var shownUsageSections: Set<UsageSection>
@@ -515,8 +499,6 @@ public final class AppSettings {
         self.shownUsageSections = Set(UsageSection.allCases.filter(repository.isShown))
         self.hideAccountEmail = repository.hideAccountEmail()
         self.popoverTitle = PopoverTitle(repository.popoverTitle())
-        self.hideLeaderboardCountry = repository.hideLeaderboardCountry()
-        self.hideLeaderboardName = repository.hideLeaderboardName()
         // The stored size decodes through the Domain fallback so an unknown raw
         // value (from a newer build's settings file) renders default instead of
         // leaving the popover at a size this build cannot draw.

@@ -1,6 +1,6 @@
 name: Website
 
-# Deploys website/ (the landing page, the leaderboard page and its globe) to
+# Deploys website/ (the landing page) to
 # github.com/tanguc/tosun-bar, a static-assets Worker. docs/appcast.xml is not part
 # of it: Sparkle's feed stays on GitHub Pages (deploy-pages.yml).
 #
@@ -48,8 +48,8 @@ jobs:
 
       - run: npm ci
 
-      - name: Build and type-check
-        run: npm run typecheck
+      - name: Build
+        run: npm run build
 
       - run: npm test
 
