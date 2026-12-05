@@ -1,8 +1,7 @@
 import { defineConfig, triggers } from "cf/config";
 
-// Tosun Bar's website: the landing page, the leaderboard page and its globe.
-// Static assets only (free, cached, not counted as Worker requests); the
-// leaderboard reads https://claudebar-api.tddworks.com, a separate Worker.
+// Tosun Bar's website: the landing page.
+// Static assets only (free, cached, not counted as Worker requests).
 export default defineConfig({
 	worker: {
 		name: "tosun-bar-site",

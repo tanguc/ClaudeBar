@@ -30,7 +30,7 @@ They appear for providers that keep local session logs:
 | OpenCode | opencode's own database (`~/.local/share/opencode/opencode.db`), read directly: every assistant message of the last 30 days, whatever provider opencode drove, as one total. OpenCode 1 and 2 both work. See [OpenCode Go](../../../providers/opencode-go/README.md#daily-usage) |
 | Extensions | Whatever the extension's `dailyUsage` section returns; see [extensions](../../providers/extensions/README.md) |
 
-The cards and the chart only read these files; nothing is sent anywhere. If you join the [Leaderboard](../../leaderboard/README.md), the providers you tick there upload their daily token totals, and nothing else from these logs.
+The cards and the chart only read these files; nothing is sent anywhere.
 
 ## How the numbers are worked out
 

@@ -880,29 +880,6 @@
             .meter i { width: var(--w); }
         }
     
-        /* ─── Leaderboard ─── */
-        .lb-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; }
-        .lb-points { display: flex; flex-direction: column; gap: 14px; }
-        .lb-point { padding: 20px 22px; background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; box-shadow: var(--shadow-1); }
-        .lb-point h3 { margin: 0 0 6px; font-size: 17px; }
-        .lb-point p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
-        .lb-board { background: var(--surface); border: 1px solid var(--hair); border-radius: 18px; box-shadow: var(--shadow-2); padding: 18px; }
-        .lb-board-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .lb-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border: 1px dashed var(--hair); border-radius: 999px; padding: 2px 10px; }
-        .lb-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-        .lb-row { position: relative; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 9px; overflow: hidden; font-size: 14px; }
-        .lb-row .bar { position: absolute; inset: 0 auto 0 0; background: var(--azure-soft); }
-        .lb-row > *:not(.bar) { position: relative; }
-        .lb-row .rk { width: 18px; font-family: var(--mono); font-weight: 600; color: var(--ink-3); }
-        .lb-row .nm { font-weight: 600; }
-        .lb-row .ic { width: 13px; height: 13px; color: var(--ink-3); }
-        .lb-row .tk { margin-left: auto; font-family: var(--mono); font-weight: 600; }
-        .lb-row.me { border-color: var(--azure); }
-        .lb-you { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--azure-ink); background: var(--azure); border-radius: 999px; padding: 1px 7px; }
-        .lb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
-        .lb-link { font-weight: 600; color: var(--azure); text-decoration: none; }
-        .lb-link:hover { text-decoration: underline; }
-        .lb-privacy { margin-top: 22px; color: var(--ink-2); font-size: 14px; max-width: 720px; }
 </style>
 </head>
 <body>
@@ -916,7 +893,6 @@
                 <a href="#providers">Providers</a>
                 <a href="#themes">Themes</a>
                 <a href="#features">Features</a>
-                <a href="#leaderboard">Leaderboard</a>
                 <a href="#contributors">Community</a>
                 <a href="https://github.com/tanguc/tosun-bar">GitHub</a>
             </nav>
@@ -1173,56 +1149,6 @@
     </section>
 
     <!-- ─── Sponsor ─── -->
-        <!-- ─── Leaderboard ─── -->
-    <section class="band" id="leaderboard">
-        <div class="wrap">
-            <div class="head rise">
-                <p class="kicker">New · Leaderboard</p>
-                <h2>See where you rank. Share only what you choose.</h2>
-                <p>Join with a username, pick the providers to count, and Tosun Bar uploads your daily token totals every hour. Your rank, the top of the board and the gap to the next place sit in their own tab.</p>
-            </div>
-
-            <div class="lb-layout rise">
-                <div class="lb-points">
-                    <div class="lb-point">
-                        <h3>Your rank, your providers</h3>
-                        <p>Today, 7 days or 30 days, all providers or one. Each row shows what a member's tokens went to, Claude or Codex, in each provider's colour.</p>
-                    </div>
-                    <div class="lb-point">
-                        <h3>A globe of where it's used</h3>
-                        <p>Opt in, and your country counts toward a 3D globe on the web board. Only the country, never a city or an IP — and its tokens show once three members there opt in.</p>
-                    </div>
-                    <div class="lb-point">
-                        <h3>A profile link, if you like</h3>
-                        <p>Add an X, Instagram or GitHub handle and it shows as an icon after your name. Handles only, never links typed in, and marked as not verified.</p>
-                    </div>
-                </div>
-
-                <figure class="lb-board" aria-label="Illustration of the leaderboard tab with sample members">
-                    <div class="lb-board-head">
-                        <span class="kicker" style="margin:0">The board · 7 days</span>
-                        <span class="lb-tag">Sample data</span>
-                    </div>
-                    <ol class="lb-rows">
-                        <li class="lb-row"><span class="bar" style="width:100%"></span><span class="rk">1</span><span class="nm">@sample-aurora</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tk">9.8B</span></li>
-                        <li class="lb-row"><span class="bar" style="width:72%"></span><span class="rk">2</span><span class="nm">@sample-pixel</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span class="tk">7.1B</span></li>
-                        <li class="lb-row me"><span class="bar" style="width:44%"></span><span class="rk">3</span><span class="nm">@you</span><span class="lb-you">YOU</span><span class="tk">4.3B</span></li>
-                        <li class="lb-row"><span class="bar" style="width:19%"></span><span class="rk">4</span><span class="nm">@sample-quill</span><span class="tk">1.9B</span></li>
-                    </ol>
-                    <figcaption class="lb-foot">
-                        <span>Illustration — not real members.</span>
-                        <a class="lb-link" href="/leaderboard/">Open the leaderboard →</a>
-                    </figcaption>
-                </figure>
-            </div>
-
-            <p class="lb-privacy rise">
-                Only token counts leave your Mac — never prompts, projects, costs or your email — signed by a key that never leaves it.
-                Off until you join; leaving deletes everything on the server.
-            </p>
-        </div>
-    </section>
-
 <section class="band" id="sponsors">
         <div class="wrap">
             <div class="head center rise">

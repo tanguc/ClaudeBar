@@ -80,7 +80,6 @@ Or download the signed and notarized DMG from [Releases](https://github.com/tang
 | Webhooks | Your quota and status alerts in Slack or at a URL you own → [docs](docs/features/alerting/webhooks/README.md) |
 | Session hooks | Claude Code Started / Finished notifications → [docs](docs/features/activity/session-hooks/README.md) |
 | Daily usage | Today's cost and tokens next to yesterday's → [docs](docs/features/usage-history/daily-usage/README.md) |
-| Leaderboard | Share daily token totals and see where you rank → [docs](docs/features/leaderboard/README.md) |
 | Themes | Dark, Light, CLI, Christmas, Pop, or your terminal's `.itermcolors` → [docs](docs/features/app/themes/README.md) |
 | Extensions | Add any quota source with a manifest and a script → [docs](docs/features/providers/extensions/README.md) |
 | URL schemes | `tosun-bar://` actions for Raycast, Alfred and scripts → [docs](docs/features/app/url-schemes/README.md) |

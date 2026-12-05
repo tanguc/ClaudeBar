@@ -590,7 +590,6 @@ its factory.
 | **Activity** | supporting | *what is Claude Code doing right now?* — hooks, sessions, the notch, bringing a session's terminal forward | ◆ `SessionMonitor` | Data Sources' answer to "is this one of my runs"; the `TerminalFocus` port to the OS |
 | **Usage History** | supporting | *what did I use, day by day?* | ◆ `UsageHistory`, one per login | `account.usageHistory` |
 | **In use** | supporting | *which login does my next terminal session start with?* | ◆ `InUse` | the login's id and folder; the best login from `Accounts` |
-| **Leaderboard** | supporting | *how do my days compare with everyone else's?* — membership, devices, a new device's request to be added, the signed upload; [its design](../features/leaderboard/design.md) | ◆ `LeaderboardMembership` | its `TokenLogs` port, which the App fills from Usage History |
 | **Vault & Settings** | generic | *where is it kept?* — `settings.json`, secrets | the repositories | ports each context declares for itself |
 | SDK clients | — (anti-corruption layers) | *what does this SDK say?* — a client that needs a heavy SDK gets its own module, behind a port, so only it links the SDK | — | the port it implements |
 

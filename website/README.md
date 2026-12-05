@@ -1,17 +1,15 @@
 # Website
 
-Tosun Bar's site at **https://github.com/tanguc/tosun-bar**: the landing page, the leaderboard page and its globe. Static files only, served by the `tosun-bar-site` Cloudflare Worker (static assets, so page views cost nothing). The leaderboard data comes from the API at `claudebar-api.tddworks.com`, which lives in a separate, private repo.
+Tosun Bar's site at **https://github.com/tanguc/tosun-bar**: the landing page. Static files only, served by the `tosun-bar-site` Cloudflare Worker (static assets, so page views cost nothing).
 
 Sparkle's update feed is **not** here: `docs/appcast.xml` stays on GitHub Pages, and `docs/index.html` only points to this site.
 
 | Path | Holds |
 |---|---|
 | `public/index.html` | The landing page. Its contributors grid is written by `scripts/sync-contributors.py` |
-| `public/leaderboard/index.html` | The public board; reads `/board` from the API |
 | `public/_headers` | The CSP, `nosniff` and caching for every page |
 | `public/404.html` | Not found |
-| `client/globe.ts` | The globe (three.js), bundled into `public/leaderboard/globe.js` |
-| `test/` | Checks on the files that ship: the CSP, text-only board rendering, sample-only names |
+| `test/` | Checks on the files that ship: the CSP and the provider lineup |
 | `cloudflare.config.ts` | The Worker and its route `github.com/tanguc/tosun-bar/*` |
 
 ## Files you won't find in git
@@ -23,8 +21,6 @@ docs/screenshots/  docs/sponsors/  docs/app-icon.png      (committed: the one so
         │  npm run assets — copies into public/
         ▼
 website/public/screenshots/  sponsors/  app-icon.png     (git-ignored copies)
-
-website/client/globe.ts  ──esbuild──▶  website/public/leaderboard/globe.js   (git-ignored)
 ```
 
 So **change a screenshot in `docs/screenshots/`**, never in `website/public/screenshots/`: the copy is replaced on every build. `docs/` stays the source because the README shows the same images.
@@ -36,7 +32,7 @@ New screenshots come from the real app running on sample data only, with no real
 ```bash
 cd website
 npm ci
-npm run build                       # copy the assets, bundle the globe
+npm run build                       # copy the assets
 npm test                            # the page checks
 npx serve public                    # or any static server
 ```

@@ -95,6 +95,5 @@ background.
 
 [daily-usage](../daily-usage/README.md) — the days the recap reads ·
 [design.md](design.md) — how the read runs, and its laws ·
-[leaderboard](../../leaderboard/README.md) — comparing days with everyone
-else's · [all-providers](../../monitoring/all-providers/README.md) — the All
+[all-providers](../../monitoring/all-providers/README.md) — the All
 page
