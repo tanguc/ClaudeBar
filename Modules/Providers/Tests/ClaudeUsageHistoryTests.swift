@@ -14,13 +14,13 @@ struct ClaudeUsageHistoryTests {
     private let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
 
     /// The plain login's gateway account and `auth_ref`, the SHA-256 of its name.
-    private static let westep = "claude-westep.json"
-    private static let westepRef = "0b083adbfdb0b432054cf215dfeda8abf42dc37f0c9e0ae51b7e96ab48f472ca"
+    private static let team = "claude-team.json"
+    private static let teamRef = "680ba7f2244dac73708bf860e97441d49c5cd5856175b03a244319a0087b2e32"
     private static let work = "claude-work.json"
     private static let workRef = "46d79a7ac757419568146a2389b0ee3cf622f6fe142f7958e52576c700877628"
 
     private func history() throws -> UsageHistory {
-        let definition = try #require(try ProviderFactory.builtIn("claude").defaultAccountHistory(gatewayAuth: Self.westep))
+        let definition = try #require(try ProviderFactory.builtIn("claude").defaultAccountHistory(gatewayAuth: Self.team))
         return UsageHistory(log: DataSources.makeUsageLog(definition, scripts: ProviderFactory.builtInScripts,
                                                           environment: { _ in nil }, homeDirectory: home))
     }
@@ -49,7 +49,7 @@ struct ClaudeUsageHistoryTests {
     }
 
     private static func line(_ model: String = "claude-sonnet-4-6", input: Int = 1000, output: Int = 500, cacheWrite: Int = 0,
-                             cacheRead: Int = 0, id: String = UUID().uuidString, at: Date = Date(), ref: String = westepRef) -> String {
+                             cacheRead: Int = 0, id: String = UUID().uuidString, at: Date = Date(), ref: String = teamRef) -> String {
         #"{"v":1,"id":"\#(id)","at":"\#(stamp(at))","provider":"claude","auth_ref":"\#(ref)","auth_type":"oauth","model":"\#(model)","tokens":{"input":\#(input),"output":\#(output),"reasoning":0,"cache_read":\#(cacheRead),"cache_write":\#(cacheWrite)}}"#
     }
 
@@ -138,7 +138,7 @@ struct ClaudeUsageHistoryTests {
     }
 
     @Test func `should price a gateway alias at its model's list price`() async throws {
-        try write(Self.line("claude-opus-5-5-gmail", input: 1_000_000, output: 100_000))
+        try write(Self.line("claude-opus-5-5-personal", input: 1_000_000, output: 100_000))
         #expect(try await report().today.totalCost == Decimal(string: "6"))
     }
 
@@ -167,7 +167,7 @@ struct ClaudeUsageHistoryTests {
                                                            "accountId": "work@example.com", "credentialService": "fixture-work",
                                                            "gatewayAuth": Self.work])],
             makeDataSource: { source, _ in DataSources.make(source, providerId: "claude") },
-            usageHistory: definition.defaultAccountHistory(gatewayAuth: Self.westep).map(make),
+            usageHistory: definition.defaultAccountHistory(gatewayAuth: Self.team).map(make),
             makeUsageHistory: { history, _ in make(history) }
         )
     }
@@ -207,11 +207,11 @@ struct ClaudeUsageHistoryTests {
         let definition = try ProviderFactory.builtIn("claude")
         #expect(definition.defaultAccountHistory == nil)
         let settings = InMemoryProviderSettings()
-        settings.setValue(Self.westep, "gatewayAuth", forProvider: "claude")
+        settings.setValue(Self.team, "gatewayAuth", forProvider: "claude")
         let values = definition.defaultAccountValues(saved: { settings.value($0, forProvider: "claude") })
-        #expect(values["gatewayAuth"] == Self.westep)
+        #expect(values["gatewayAuth"] == Self.team)
         #expect(definition.usageHistory(forDefaultAccount: values)?.records.shapes.first?.where
-            == Match(path: "$.auth_ref", equals: .string(Self.westepRef)))
+            == Match(path: "$.auth_ref", equals: .string(Self.teamRef)))
     }
 
     @Test func `should leave the Mac's other apps out of an added login's history`() throws {
@@ -222,7 +222,7 @@ struct ClaudeUsageHistoryTests {
     // MARK: - Claude Desktop's buddy-tokens.json (#198)
 
     private func desktop() async throws -> UsageHistory {
-        let definition = try #require(try ProviderFactory.builtIn("claude").defaultAccountHistory(gatewayAuth: Self.westep))
+        let definition = try #require(try ProviderFactory.builtIn("claude").defaultAccountHistory(gatewayAuth: Self.team))
         var platform = Platform.current
         platform.applicationData = { home, _ in home.appendingPathComponent("Library/Application Support") }
         let fixturePlatform = platform
