@@ -4,7 +4,7 @@ import Foundation
 /// Keychain refuses it. The name is the one the app's credential store gave
 /// it, so a key kept there before the `Leaderboard` module still loads.
 final class DefaultsSigningKeyStore: SigningKeyStore, @unchecked Sendable {
-    static let name = "com.claudebar.credentials.leaderboard-signing-key"
+    static let name = "com.tanguc.tosun-bar.credentials.leaderboard-signing-key"
 
     private let defaults: UserDefaults
 

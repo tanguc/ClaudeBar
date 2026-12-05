@@ -10,7 +10,7 @@ import Foundation
 /// a container, a bare session — nothing is kept and nothing is lost:
 /// `FallbackSigningKeyStore` keeps the key in the app's own store instead.
 struct SecretToolSigningKeyStore: SigningKeyStore {
-    var service = "com.tddworks.claudebar.credentials"
+    var service = "com.tanguc.tosun-bar.credentials"
     var account = "leaderboard-signing-key"
     /// The tool, found on the person's `PATH` unless it is a path.
     var tool = "secret-tool"
@@ -23,7 +23,7 @@ struct SecretToolSigningKeyStore: SigningKeyStore {
     }
 
     func save(_ rawKey: Data) {
-        let answer = run(["store", "--label", "ClaudeBar leaderboard key",
+        let answer = run(["store", "--label", "Tosun Bar leaderboard key",
                           "service", service, "account", account],
                          input: Data(rawKey.base64EncodedString().utf8))
         if answer.status != 0 { logFailure("store", answer.status) }

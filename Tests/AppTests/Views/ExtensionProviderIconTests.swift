@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 import Domain
 
 /// An extension's icon is the SF Symbol its manifest names (#302), now read

@@ -1,6 +1,6 @@
 import SwiftUI
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// Popover animations and timelines must rest while the popover window is closed
 /// (`orderOut`) or idle, so the app uses no CPU in the background.

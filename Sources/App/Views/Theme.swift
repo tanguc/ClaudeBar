@@ -63,7 +63,7 @@ extension EnvironmentValues {
     }
 }
 
-// MARK: - ClaudeBar App Theme
+// MARK: - Tosun Bar App Theme
 // Adaptive purple-pink gradients with glassmorphism
 // Distinct aesthetics for light and dark modes
 

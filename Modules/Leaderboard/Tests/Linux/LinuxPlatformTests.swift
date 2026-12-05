@@ -14,9 +14,9 @@ struct LinuxPlatformTests {
     /// also covers.
     private func store() -> FallbackSigningKeyStore {
         FallbackSigningKeyStore(
-            secure: SecretToolSigningKeyStore(account: "com.tddworks.claudebar/test-\(UUID().uuidString)"),
+            secure: SecretToolSigningKeyStore(account: "com.tanguc.tosun-bar/test-\(UUID().uuidString)"),
             fallback: DefaultsSigningKeyStore(
-                defaults: UserDefaults(suiteName: "com.tddworks.claudebar.test-\(UUID().uuidString)")!
+                defaults: UserDefaults(suiteName: "com.tanguc.tosun-bar.test-\(UUID().uuidString)")!
             )
         )
     }
@@ -67,7 +67,7 @@ struct LinuxPlatformTests {
     /// other tests read the environment can crash them.
     @Test func `should keep the key in the secret tool and read the same key back`() throws {
         let folder = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("claudebar-secret-tool-\(UUID().uuidString)")
+            .appendingPathComponent("tosun-bar-secret-tool-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let tool = folder.appendingPathComponent("secret-tool")
@@ -81,7 +81,7 @@ struct LinuxPlatformTests {
         esac
         """, to: tool)
 
-        var store = SecretToolSigningKeyStore(account: "com.tddworks.claudebar/test-\(UUID().uuidString)")
+        var store = SecretToolSigningKeyStore(account: "com.tanguc.tosun-bar/test-\(UUID().uuidString)")
         store.tool = tool.path
         let key = Data((0..<32).map { _ in UInt8.random(in: .min ... .max) })
 

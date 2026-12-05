@@ -9,7 +9,7 @@ Provider, DataSource, Fetch, Mapping, Usage, Quota, Plan, Cost.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│ ClaudeBar (App) — ClaudeBarApp builds the Engine (no provider named),│
+│ Tosun Bar (App) — TosunBarApp builds the Engine (no provider named),│
 │ SwiftUI views                                                        │
 └──────────┬──────────────────────────────┬────────────────────────────┘
            │                              │

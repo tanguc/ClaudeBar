@@ -2,7 +2,7 @@ import Domain
 import Foundation
 import Infrastructure
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// *Already a member? Add this Mac* as the popover drives it (design §2a): a
 /// code cancelled or asked for again says nothing about its own end, so the

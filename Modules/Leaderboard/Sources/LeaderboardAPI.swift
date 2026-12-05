@@ -142,7 +142,7 @@ public struct MemberChange: Sendable, Equatable, Encodable {
     }
 }
 
-/// *WHERE CLAUDEBAR IS USED* — every country opted-in members share. Members
+/// *WHERE TOSUN_BAR IS USED* — every country opted-in members share. Members
 /// and tokens only where at least three are (`countries`); the rest are named
 /// without a number (`present`), so no number is one person's own.
 public struct GlobeSummary: Sendable, Equatable, Decodable {

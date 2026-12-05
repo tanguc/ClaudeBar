@@ -174,7 +174,7 @@ struct NewSessionsTests {
         #expect(sessions.commands == ["codex"])
     }
 
-    // MARK: - claudebar://use
+    // MARK: - tosun-bar://use
 
     @Test
     func `should start new sessions with the login a link names by provider and name`() {
@@ -215,9 +215,9 @@ struct NewSessionsTests {
         let suggested = InUseAlert(.worthSwitching(from: me, to: work), of: codex)
 
         #expect(switched.kind == .switched && switched.to == "work")
-        #expect(switched.link.absoluteString == "claudebar://use?provider=codex&account=default")
+        #expect(switched.link.absoluteString == "tosun-bar://use?provider=codex&account=default")
         #expect(suggested.kind == .worthSwitching)
-        #expect(suggested.link.absoluteString == "claudebar://use?provider=codex&account=work")
+        #expect(suggested.link.absoluteString == "tosun-bar://use?provider=codex&account=work")
     }
 
     @Test

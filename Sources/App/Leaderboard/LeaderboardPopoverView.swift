@@ -17,7 +17,7 @@ struct LeaderboardPopoverView: View {
     }
 }
 
-/// A provider's name as ClaudeBar shows it, from its id.
+/// A provider's name as Tosun Bar shows it, from its id.
 @MainActor
 func leaderboardProviderName(_ id: String, in monitor: QuotaMonitor) -> String {
     monitor.providers.provider(id: id)?.name ?? id.capitalized
@@ -125,7 +125,7 @@ struct LeaderboardJoinView: View {
             }
             LeaderboardCard {
                 CardLabel(text: "JOIN THE BOARD")
-                Text("Rank your token usage against other ClaudeBar users")
+                Text("Rank your token usage against other Tosun Bar users")
                     .font(theme.font(size: 15, weight: .bold))
                     .foregroundStyle(theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -421,7 +421,7 @@ struct LeaderboardStandingsView: View {
 
     private var globeText: String {
         let count = globe?.countryCount ?? 0
-        let countries = count == 0 ? "See where ClaudeBar is used" : count == 1 ? "Members in 1 country" : "Members in \(count) countries"
+        let countries = count == 0 ? "See where Tosun Bar is used" : count == 1 ? "Members in 1 country" : "Members in \(count) countries"
         guard membership.sharesCountry else { return count == 0 ? countries : countries + " · see the globe" }
         let me = membership.country.map { "You're on the globe as \(leaderboardCountryLabel($0, hidden: settings.hideLeaderboardCountry))" }
             ?? "You're on the globe"

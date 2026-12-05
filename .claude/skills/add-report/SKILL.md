@@ -1,7 +1,7 @@
 ---
 name: add-report
 description: >
-  Guide for adding new report cards to ClaudeBar that analyze local data sources and display
+  Guide for adding new report cards to Tosun Bar that analyze local data sources and display
   metrics with comparison deltas. Use this skill when:
   (1) Adding a new report/analytics card (e.g., weekly summary, model breakdown, session stats)
   (2) Showing usage history in a new way, or reading another tool's usage logs
@@ -9,7 +9,7 @@ description: >
   (4) Building any feature that follows the DailyUsage pattern (days → report value → card)
 ---
 
-# Add Report Card to ClaudeBar
+# Add Report Card to Tosun Bar
 
 Add report cards that turn a login's usage history into metrics with comparison
 deltas, shown in the existing card style, test first.
@@ -244,7 +244,7 @@ App passes nothing per provider.
 ## Phase 4: Verify
 
 1. `tuist generate`
-2. `xcodebuild test -workspace ClaudeBar.xcworkspace -scheme ClaudeBar-Workspace -destination 'platform=macOS,arch=arm64'` — the full run; `tuist test` skips cached targets
+2. `xcodebuild test -workspace TosunBar.xcworkspace -scheme TosunBar-Workspace -destination 'platform=macOS,arch=arm64'` — the full run; `tuist test` skips cached targets
 3. Run the real popover on mock data (`scripts/demo-screenshots.sh`) — screenshots, never real names, emails or usage
 4. Docs in the same change: the feature's `README.md` / `design.md`, one CHANGELOG line (≤300 chars), `python3 scripts/gen-docs.py && python3 scripts/check-docs.py --strict`
 
@@ -267,7 +267,7 @@ App passes nothing per provider.
 
 ### Phase 3
 - [ ] `{Name}CardView` matching the card style
-- [ ] Days read on popover open, per login; nothing passed in `ClaudeBarApp`
+- [ ] Days read on popover open, per login; nothing passed in `TosunBarApp`
 
 ### Phase 4
 - [ ] Full `xcodebuild test` green

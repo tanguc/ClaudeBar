@@ -6,8 +6,8 @@ import Quotas
 import Testing
 
 /// The custom-provider guide's examples (docs/features/providers/custom/examples),
-/// read as a person's `~/.claudebar/providers/<id>.json` and run against their
-/// sample answers — so the guide can't drift from what ClaudeBar reads.
+/// read as a person's `~/.tosun-bar/providers/<id>.json` and run against their
+/// sample answers — so the guide can't drift from what Tosun Bar reads.
 @MainActor @Suite
 struct CustomProviderGuideTests {
     private static let examples = URL(fileURLWithPath: #filePath)

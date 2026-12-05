@@ -112,9 +112,9 @@ public enum ProviderFactory {
                      ledger: { DayLedger(store: FileLedgerStore(), key: $0) })
     }
 
-    /// `~/.claudebar/usage-history/scans/`: what each log's scans read, one file a log.
+    /// `~/.tosun-bar/usage-history/scans/`: what each log's scans read, one file a log.
     static let scansDirectory = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent(".claudebar/usage-history/scans", isDirectory: true)
+        .appendingPathComponent(".tosun-bar/usage-history/scans", isDirectory: true)
 
     /// A built-in provider by id — `ProviderFactory.make("codex", settings:)`.
     @MainActor

@@ -1,5 +1,5 @@
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// *Your place* under the board: a row of yours pinned below the list, so
 /// you find yourself without scrolling — only while the list doesn't show

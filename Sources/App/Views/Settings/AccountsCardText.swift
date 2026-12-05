@@ -44,12 +44,12 @@ struct AccountsCardText {
 
     func removeMessage(for account: Account) -> String {
         if account.madeBy == .form, signedInFolder(of: account) == nil {
-            return "Removes \(account.displayName) from ClaudeBar and deletes its saved keys."
+            return "Removes \(account.displayName) from Tosun Bar and deletes its saved keys."
         }
         if account.folder?.goesWithAccount == true {
-            return "Removes \(account.displayName) from ClaudeBar and deletes the sign-in ClaudeBar kept for it."
+            return "Removes \(account.displayName) from Tosun Bar and deletes the sign-in Tosun Bar kept for it."
         }
-        return "Removes \(account.displayName) from ClaudeBar. Its login and folder stay where they are."
+        return "Removes \(account.displayName) from Tosun Bar. Its login and folder stay where they are."
     }
 
     /// Whether the last refresh says the login needs signing in again.
@@ -58,7 +58,7 @@ struct AccountsCardText {
         return tag == "sessionExpired" || tag == "authenticationRequired"
     }
 
-    /// `nil` when the card can sign in again itself — a folder ClaudeBar
+    /// `nil` when the card can sign in again itself — a folder TosunBar
     /// made; otherwise how the person does it in their own folder.
     func reauthHelp(for account: Account) -> String? {
         if account.madeBy == .form {

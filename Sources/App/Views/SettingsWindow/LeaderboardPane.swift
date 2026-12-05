@@ -57,11 +57,11 @@ struct LeaderboardPane: View {
         }
     }
 
-    /// *LEADERBOARD IN CLAUDEBAR* — on or off, joined or not. Off is a
+    /// *LEADERBOARD IN TOSUN_BAR* — on or off, joined or not. Off is a
     /// pause: no tab, no uploads, the membership kept.
     private var onCard: some View {
         SettingsCard {
-            SettingsRow(title: "Leaderboard in ClaudeBar", subtitle: onSubtitle) {
+            SettingsRow(title: "Leaderboard in TosunBar", subtitle: onSubtitle) {
                 SettingsSwitch(isOn: Binding(
                     get: { membership.isOn },
                     set: { on in on ? leaderboard.turnOn() : leaderboard.turnOff(noting: false) }
@@ -93,7 +93,7 @@ struct LeaderboardPane: View {
             }
             SettingsRowDivider()
             SettingsRow(title: "Show me on the web board",
-                        subtitle: "Off keeps you ranked only in your own ClaudeBar.") {
+                        subtitle: "Off keeps you ranked only in your own Tosun Bar.") {
                 SettingsSwitch(isOn: Binding(
                     get: { membership.isVisible },
                     set: { visible in run { try await membership.setVisible(visible) } }
@@ -209,7 +209,7 @@ struct LeaderboardPane: View {
         let data = try await membership.export()
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "claudebar-leaderboard-\(membership.username?.value ?? "me").json"
+        panel.nameFieldStringValue = "tosun-bar-leaderboard-\(membership.username?.value ?? "me").json"
         guard panel.runModal() == .OK, let url = panel.url else { return }
         try data.write(to: url)
         message = "Saved to \(url.lastPathComponent)."

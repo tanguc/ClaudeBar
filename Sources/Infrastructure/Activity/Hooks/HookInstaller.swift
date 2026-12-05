@@ -1,11 +1,11 @@
 import Foundation
 import Domain
 
-/// Installs and uninstalls ClaudeBar hooks in ~/.claude/settings.json.
-/// Hook commands use the __claudebar_hook function wrapper for identification.
+/// Installs and uninstalls Tosun Bar hooks in ~/.claude/settings.json.
+/// Hook commands use the __tosun_bar_hook function wrapper for identification.
 public enum HookInstaller {
-    /// The marker function name used to identify ClaudeBar hooks
-    static let hookMarker = "__claudebar_hook"
+    /// The marker function name used to identify Tosun Bar hooks
+    static let hookMarker = "__tosun_bar_hook"
 
     /// The settings file path
     public static var settingsPath: String {
@@ -15,27 +15,27 @@ public enum HookInstaller {
 
     /// The hook command template. Port is read from the discovery file at runtime.
     ///
-    /// Sessions ClaudeBar spawns itself (quota probes) carry `CLAUDEBAR_PROBE=1`,
+    /// Sessions Tosun Bar spawns itself (quota probes) carry `TOSUN_BAR_PROBE=1`,
     /// so the guard returns before the curl POST — a background quota poll must
     /// not loop back through the user's hooks as a Claude session (#222).
     ///
     /// Claude Code exports its process ID to hooks as `CLAUDE_PID`; the POST
-    /// carries it in a header so ClaudeBar can notice when the process is gone.
+    /// carries it in a header so Tosun Bar can notice when the process is gone.
     /// It also carries what the terminal set in Claude Code's environment
     /// (`TERM_PROGRAM`, `ITERM_SESSION_ID`, `TMUX_PANE`, …), so a click on the
     /// session can bring its terminal forward.
     static let hookCommand = """
-    __claudebar_hook() { [ "$\(HookConstants.probeEnvironmentKey)" = "1" ] && return 0; PORT=$(cat "$HOME/.claude/claudebar-hook-port" 2>/dev/null || echo \(HookConstants.defaultPort)); cat | curl -s -X POST "http://localhost:${PORT}/hook" -H 'Content-Type: application/json' -H "\(HookConstants.processIdHeader): $CLAUDE_PID"\(environmentHeaders) -d @- > /dev/null 2>&1 & }; __claudebar_hook
+    __tosun_bar_hook() { [ "$\(HookConstants.probeEnvironmentKey)" = "1" ] && return 0; PORT=$(cat "$HOME/.claude/tosun-bar-hook-port" 2>/dev/null || echo \(HookConstants.defaultPort)); cat | curl -s -X POST "http://localhost:${PORT}/hook" -H 'Content-Type: application/json' -H "\(HookConstants.processIdHeader): $CLAUDE_PID"\(environmentHeaders) -d @- > /dev/null 2>&1 & }; __tosun_bar_hook
     """
 
-    /// ` -H "X-ClaudeBar-Env-TERM_PROGRAM: $TERM_PROGRAM"`, one per variable.
+    /// ` -H "X-TosunBar-Env-TERM_PROGRAM: $TERM_PROGRAM"`, one per variable.
     private static var environmentHeaders: String {
         SessionTerminal.Variable.allCases
             .map { " -H \"\(HookConstants.environmentHeader($0)): $\($0.rawValue)\"" }
             .joined()
     }
 
-    /// The event names to register hooks for: every event ClaudeBar reads
+    /// The event names to register hooks for: every event Tosun Bar reads
     /// that has a matcher.
     static let hookEvents = SessionEvent.EventName.allCases.map(\.rawValue).filter { matcher(for: $0) != nil }
 
@@ -51,7 +51,7 @@ public enum HookInstaller {
         }
     }
 
-    /// Every event ClaudeBar has ever hooked, to take its hook off one it no
+    /// Every event Tosun Bar has ever hooked, to take its hook off one it no
     /// longer listens to.
     private static var everyEvent: [String] {
         SessionEvent.EventName.allCases.map(\.rawValue)
@@ -72,9 +72,9 @@ public enum HookInstaller {
         for event in everyEvent {
             var matcherEntries = hooks[event] as? [[String: Any]] ?? [[String: Any]]()
 
-            // Remove any existing ClaudeBar matcher entries for this event
+            // Remove any existing Tosun Bar matcher entries for this event
             matcherEntries.removeAll { entry in
-                containsClaudeBarHook(in: entry)
+                containsTosunBarHook(in: entry)
             }
 
             guard let matcher = matcher(for: event) else {
@@ -100,7 +100,7 @@ public enum HookInstaller {
         try writeSettings(settings, to: path)
     }
 
-    /// Uninstalls ClaudeBar hooks from the Claude settings file.
+    /// Uninstalls Tosun Bar hooks from the Claude settings file.
     /// Preserves hooks from other tools.
     public static func uninstall(at path: String = settingsPath) throws {
         guard var settings = try? readOrCreateSettings(at: path) else { return }
@@ -110,7 +110,7 @@ public enum HookInstaller {
             guard var matcherEntries = hooks[event] as? [[String: Any]] else { continue }
 
             matcherEntries.removeAll { entry in
-                containsClaudeBarHook(in: entry)
+                containsTosunBarHook(in: entry)
             }
 
             if matcherEntries.isEmpty {
@@ -129,7 +129,7 @@ public enum HookInstaller {
         try writeSettings(settings, to: path)
     }
 
-    /// Detects whether ClaudeBar hooks are currently installed.
+    /// Detects whether Tosun Bar hooks are currently installed.
     public static func isInstalled(at path: String = settingsPath) -> Bool {
         guard let settings = readSettings(at: path),
               let hooks = settings["hooks"] as? [String: Any] else {
@@ -140,13 +140,13 @@ public enum HookInstaller {
         return hooks.values.contains { value in
             guard let matcherEntries = value as? [[String: Any]] else { return false }
             return matcherEntries.contains { entry in
-                containsClaudeBarHook(in: entry)
+                containsTosunBarHook(in: entry)
             }
         }
     }
 
-    /// Checks if a matcher entry contains a ClaudeBar hook command.
-    private static func containsClaudeBarHook(in matcherEntry: [String: Any]) -> Bool {
+    /// Checks if a matcher entry contains a Tosun Bar hook command.
+    private static func containsTosunBarHook(in matcherEntry: [String: Any]) -> Bool {
         guard let innerHooks = matcherEntry["hooks"] as? [[String: Any]] else { return false }
         return innerHooks.contains { hook in
             guard let command = hook["command"] as? String else { return false }

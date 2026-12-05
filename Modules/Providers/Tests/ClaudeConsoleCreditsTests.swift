@@ -8,7 +8,7 @@ import Testing
 import FoundationNetworking
 #endif
 
-/// A Claude login's API credit read from a CLIProxyAPI gateway's
+/// A Claude login's API credit read from tosun-gateway's
 /// /v1/claude/credits by `claude-console-credits.js`: the Console's own
 /// figures, nothing estimated, nothing for a login with no Console account.
 @MainActor @Suite
@@ -31,7 +31,7 @@ struct ClaudeConsoleCreditsTests {
 
     private func credits(account: String?, body: String = Self.gateway, status: Int = 200, seen: Seen = Seen()) throws -> DataSource {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let keyFile = folder.appendingPathComponent("cliproxy.json")
+        let keyFile = folder.appendingPathComponent("gateway.json")
         try Data(#"{"api_key":"gateway-key"}"#.utf8).write(to: keyFile)
         let definition = try ProviderFactory.builtIn("claude")
         let network = MockNetworkClient()

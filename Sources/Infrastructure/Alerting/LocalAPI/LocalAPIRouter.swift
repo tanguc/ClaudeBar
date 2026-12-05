@@ -103,7 +103,7 @@ public struct LocalAPIRouter: Sendable {
         case let .request(id, method, params):
             let reply = await MCPKernel.handle(
                 id: id, method: method, params: params,
-                serverInfo: MCPServerInfo(name: "claudebar", version: version),
+                serverInfo: MCPServerInfo(name: "tosun-bar", version: version),
                 tools: tools
             )
             return .jsonValue(Self.envelope(id: id, reply: reply))
@@ -174,7 +174,7 @@ public struct LocalAPIRouter: Sendable {
     /// just pointed curl at it.
     static func index(version: String) -> LocalAPIResponse {
         .jsonValue(.object([
-            "name": .string("claudebar"),
+            "name": .string("tosun-bar"),
             "version": .string(version),
             "description": .string("Read-only AI coding quota data for this Mac."),
             "endpoints": .array(["/status", "/providers", "/forecast", "/usage/days?n=30"].map { .string($0) }),

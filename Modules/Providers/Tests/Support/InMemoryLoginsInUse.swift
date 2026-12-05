@@ -2,7 +2,7 @@ import Foundation
 import Providers
 
 /// The *In use* records kept in memory: what the shell would read after
-/// switching, without touching `~/.claudebar`.
+/// switching, without touching `~/.tosun-bar`.
 final class InMemoryLoginsInUse: LoginsInUse, @unchecked Sendable {
     private let lock = NSLock()
     private var folders: [String: URL] = [:]

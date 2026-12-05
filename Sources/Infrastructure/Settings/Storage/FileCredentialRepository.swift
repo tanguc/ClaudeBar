@@ -3,17 +3,17 @@ import Foundation
 
 /// Fork: credentials in one 0600 JSON file instead of the Keychain. A Keychain
 /// item is tied to the app's signature and to the tool that created it, so a
-/// locally built ClaudeBar asked for the login password on every read after a
+/// locally built Tosun Bar asked for the login password on every read after a
 /// rebuild (2026-11-27). Values never reach the log.
 public final class FileCredentialRepository: CredentialRepository, @unchecked Sendable {
-    /// `~/.claudebar/credentials.json`
+    /// `~/.tosun-bar/credentials.json`
     public static let shared = FileCredentialRepository()
 
     private let url: URL
     private let lock = NSLock()
 
     public init(url: URL = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent(".claudebar/credentials.json")) {
+        .appendingPathComponent(".tosun-bar/credentials.json")) {
         self.url = url
     }
 

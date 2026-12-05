@@ -8,7 +8,7 @@ import Security
 /// store used, so a member's key from before the `Leaderboard` module is the
 /// same item and still loads.
 struct KeychainSigningKeyStore: SigningKeyStore {
-    var service = "com.tddworks.claudebar.credentials"
+    var service = "com.tanguc.tosun-bar.credentials"
     var account = "leaderboard-signing-key"
 
     func load() -> Data? {

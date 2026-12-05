@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check ClaudeBar's docs against docs/documentation-design/README.md#enforcement.
+"""Check Tosun Bar's docs against docs/documentation-design/README.md#enforcement.
 
 Report-only by default (always exits 0). Pass --strict to exit 1 on any problem.
 """

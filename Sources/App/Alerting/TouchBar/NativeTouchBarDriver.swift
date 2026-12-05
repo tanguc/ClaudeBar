@@ -5,7 +5,7 @@ import Infrastructure
 
 // MARK: - Native Touch Bar Driver
 
-/// Manages native macOS NSTouchBar presentation for ClaudeBar when the dropdown or settings window is open.
+/// Manages native macOS NSTouchBar presentation for Tosun Bar when the dropdown or settings window is open.
 @MainActor
 public final class NativeTouchBarDriver: NSObject, NSTouchBarDelegate {
     public static let shared = NativeTouchBarDriver()
@@ -101,10 +101,10 @@ public final class NativeTouchBarDriver: NSObject, NSTouchBarDelegate {
 // MARK: - Touch Bar Identifiers
 
 extension NSTouchBarItem.Identifier {
-    public static let touchBarSummary = NSTouchBarItem.Identifier("com.tddworks.claudebar.touchbar.summary")
-    public static let touchBarProviders = NSTouchBarItem.Identifier("com.tddworks.claudebar.touchbar.providers")
-    public static let touchBarRefresh = NSTouchBarItem.Identifier("com.tddworks.claudebar.touchbar.refresh")
-    public static let touchBarSettings = NSTouchBarItem.Identifier("com.tddworks.claudebar.touchbar.settings")
+    public static let touchBarSummary = NSTouchBarItem.Identifier("com.tanguc.tosun-bar.touchbar.summary")
+    public static let touchBarProviders = NSTouchBarItem.Identifier("com.tanguc.tosun-bar.touchbar.providers")
+    public static let touchBarRefresh = NSTouchBarItem.Identifier("com.tanguc.tosun-bar.touchbar.refresh")
+    public static let touchBarSettings = NSTouchBarItem.Identifier("com.tanguc.tosun-bar.touchbar.settings")
 }
 
 // MARK: - SwiftUI Touch Bar Views
@@ -150,7 +150,7 @@ public struct TouchBarActiveProviderBadge: View {
             }
             return name
         }
-        return "ClaudeBar"
+        return "Tosun Bar"
     }
 
     private var statusColor: Color {
@@ -246,7 +246,7 @@ public struct TouchBarProviderItem: View {
 }
 
 /// SwiftUI declarative Touch Bar content.
-public struct ClaudeBarNativeTouchBar: View {
+public struct TosunBarNativeTouchBar: View {
     let monitor: QuotaMonitor
     @State private var settings = AppSettings.shared
 

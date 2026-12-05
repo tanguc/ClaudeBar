@@ -1,12 +1,12 @@
 import ProjectDescription
 
-// The app's Tuist project lives in App/ because the repository root holds ClaudeBarKit's
+// The app's Tuist project lives in App/ because the repository root holds TosunBarKit's
 // Package.swift, and Tuist maps one project per folder (tuist/tuist#4624). Generating from
-// here still writes ClaudeBar.xcworkspace at the root.
+// here still writes TosunBar.xcworkspace at the root.
 //
 // Every scheme is declared here: some run tests from both projects, the app's (App/) and
-// ClaudeBarKit's, which Tuist generates at the root from Package.swift. The app project's
-// automatic schemes are off, so none duplicates the ClaudeBar scheme.
+// TosunBarKit's, which Tuist generates at the root from Package.swift. The app project's
+// automatic schemes are off, so none duplicates the TosunBar scheme.
 
 let app: Path = "App"
 let kit: Path = "."
@@ -19,7 +19,7 @@ let appSchemes: [(name: String, builds: String, tests: String)] = [
     ("AcceptanceTests", "AcceptanceTests", "AcceptanceTests"),
 ]
 
-// The modules, in ClaudeBarKit. Each gets a scheme of its own name, as when they were targets
+// The modules, in TosunBarKit. Each gets a scheme of its own name, as when they were targets
 // of the app's project, so `tuist test Providers` runs ProvidersTests.
 let modules: [(name: String, tests: String)] = [
     ("DataSources", "DataSourcesTests"),
@@ -31,10 +31,10 @@ let modules: [(name: String, tests: String)] = [
     ("Monitoring", "MonitoringTests"),
 ]
 
-let claudeBar: Scheme = .scheme(
-    name: "ClaudeBar",
+let tosunBar: Scheme = .scheme(
+    name: "TosunBar",
     shared: true,
-    buildAction: .buildAction(targets: [.project(path: app, target: "ClaudeBar")]),
+    buildAction: .buildAction(targets: [.project(path: app, target: "TosunBar")]),
     testAction: .targets(
         [
             .testableTarget(target: .project(path: app, target: "AcceptanceTests")),
@@ -44,16 +44,16 @@ let claudeBar: Scheme = .scheme(
         ] + modules.map { .testableTarget(target: .project(path: kit, target: $0.tests)) },
         configuration: .debug
     ),
-    runAction: .runAction(configuration: .debug, executable: .project(path: app, target: "ClaudeBar")),
+    runAction: .runAction(configuration: .debug, executable: .project(path: app, target: "TosunBar")),
     archiveAction: .archiveAction(configuration: .release),
-    profileAction: .profileAction(configuration: .release, executable: .project(path: app, target: "ClaudeBar")),
+    profileAction: .profileAction(configuration: .release, executable: .project(path: app, target: "TosunBar")),
     analyzeAction: .analyzeAction(configuration: .debug)
 )
 
 let workspace = Workspace(
-    name: "ClaudeBar",
+    name: "TosunBar",
     projects: [app],
-    schemes: [claudeBar]
+    schemes: [tosunBar]
         + appSchemes.map { scheme in
             .scheme(
                 name: scheme.name,

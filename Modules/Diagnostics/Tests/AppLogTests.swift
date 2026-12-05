@@ -19,7 +19,7 @@ struct AppLogTests {
         let other = AppLog.logFileURL(testRun: true)
 
         #expect(one != other)
-        #expect(one.lastPathComponent == "ClaudeBar.log")
+        #expect(one.lastPathComponent == "TosunBar.log")
     }
 
     /// Where people share one temporary folder (Linux's `/tmp`), a folder
@@ -49,9 +49,9 @@ struct AppLogTests {
         let person = AppLog.logFileURL(testRun: false)
 
         #if os(macOS)
-        #expect(person.pathComponents.suffix(4) == ["Library", "Logs", "ClaudeBar", "ClaudeBar.log"])
+        #expect(person.pathComponents.suffix(4) == ["Library", "Logs", "TosunBar", "TosunBar.log"])
         #else
-        #expect(person.pathComponents.suffix(3) == ["ClaudeBar", "Logs", "ClaudeBar.log"])
+        #expect(person.pathComponents.suffix(3) == ["TosunBar", "Logs", "TosunBar.log"])
         #endif
         #expect(!person.standardizedFileURL.path.hasPrefix(temporary))
     }
@@ -74,14 +74,14 @@ struct AppLogTests {
     func `should recognise a test run Xcode started`() {
         let environment = ["XCTestConfigurationFilePath": "/tmp/AppTests.xctestconfiguration"]
 
-        #expect(AppLog.isTestRun(arguments: ["/tmp/DerivedData/ClaudeBar.app/Contents/MacOS/ClaudeBar"], environment: environment))
+        #expect(AppLog.isTestRun(arguments: ["/tmp/DerivedData/TosunBar.app/Contents/MacOS/TosunBar"], environment: environment))
     }
 
     @Test(arguments: [
-        ["/Applications/ClaudeBar.app/Contents/MacOS/ClaudeBar"],
-        [#"C:\Users\someone\AppData\Local\ClaudeBarWindows\current\ClaudeBar.exe"#],
-        [#"C:\Users\someone\AppData\Local\ClaudeBarWindows\current\claudebar-upload.exe"#],
-        ["/home/someone/.local/share/claudebar/claudebar-probe", "--json"],
+        ["/Applications/TosunBar.app/Contents/MacOS/TosunBar"],
+        [#"C:\Users\someone\AppData\Local\TosunBarWindows\current\TosunBar.exe"#],
+        [#"C:\Users\someone\AppData\Local\TosunBarWindows\current\tosun-bar-upload.exe"#],
+        ["/home/someone/.local/share/tosun-bar/tosun-bar-probe", "--json"],
     ])
     func `should not take the app or its helpers for a test run`(arguments: [String]) {
         #expect(!AppLog.isTestRun(arguments: arguments, environment: [:]))
@@ -99,8 +99,8 @@ struct AppLogTests {
         #expect(try String(contentsOf: AppLog.logFileURL, encoding: .utf8).contains("] [INFO] [monitor] \(line)\n"))
     }
 
-    /// A process that logs its outcome and ends at once, as ClaudeBar for
-    /// Windows' hourly `claudebar-upload.exe` calls `exit` right after its
+    /// A process that logs its outcome and ends at once, as Tosun Bar for
+    /// Windows' hourly `tosun-bar-upload.exe` calls `exit` right after its
     /// last line: the lines are in the log once it has ended.
     @Test(.startsSecondProcess)
     func `should have a process's last lines in the log once it ends right after logging them`() throws {

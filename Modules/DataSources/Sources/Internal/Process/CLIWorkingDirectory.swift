@@ -8,7 +8,7 @@ import Foundation
 /// fetches run in this app-owned directory instead, where trust only needs to
 /// be granted once and never blocks a refresh.
 public enum CLIWorkingDirectory {
-    /// Returns the app-data `ClaudeBar/Probe` directory, creating it if needed.
+    /// Returns the app-data `TosunBar/Probe` directory, creating it if needed.
     /// The folder keeps its old name: CLIs have already trusted it.
     public static func resolve() -> URL {
         DataSources.cliWorkingDirectory()

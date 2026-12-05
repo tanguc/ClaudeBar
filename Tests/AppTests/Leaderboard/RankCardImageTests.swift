@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 import Testing
 import Domain
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// *Share my rank*'s image: posted where its shape fits, so it must come out
 /// at exactly that shape's pixels, in whichever theme the member wears.

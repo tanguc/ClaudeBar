@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 import Providers
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// The pool line's words: the sum, past a hundred, across the logins counted.
 @Suite

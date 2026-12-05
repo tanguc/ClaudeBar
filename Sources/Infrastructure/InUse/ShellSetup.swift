@@ -2,14 +2,14 @@ import Domain
 import Foundation
 
 /// The shell lines behind *In use* (`ShellLines` on disk): a function per CLI that reads the login
-/// chosen in ClaudeBar (`~/.claudebar/in-use/<provider>`, see
+/// chosen in Tosun Bar (`~/.tosun-bar/in-use/<provider>`, see
 /// `LoginsInUse`) and starts the CLI on that folder. An empty record runs the
 /// CLI exactly as before. The lines live between two markers, so installing
 /// twice writes them once and removing takes out nothing else; fish gets a
 /// file of its own.
 public struct ShellSetup: ShellLines {
-    static let begin = "# >>> claudebar in-use >>>"
-    static let end = "# <<< claudebar in-use <<<"
+    static let begin = "# >>> tosun-bar in-use >>>"
+    static let end = "# <<< tosun-bar in-use <<<"
 
     public let commands: [TerminalCommand]
     public let home: URL
@@ -28,7 +28,7 @@ public struct ShellSetup: ShellLines {
         switch shell {
         case .zsh: home.appendingPathComponent(".zshrc")
         case .bash: home.appendingPathComponent(".bash_profile")
-        case .fish: home.appendingPathComponent(".config/fish/conf.d/claudebar-in-use.fish")
+        case .fish: home.appendingPathComponent(".config/fish/conf.d/tosun-bar-in-use.fish")
         }
     }
 
@@ -40,7 +40,7 @@ public struct ShellSetup: ShellLines {
     public func lines(for shell: LoginShell) -> String {
         let existing = (try? String(contentsOf: file(for: shell), encoding: .utf8)) ?? ""
         let body = commands.map { command -> String in
-            let record = "$HOME/.claudebar/in-use/\(command.name)"
+            let record = "$HOME/.tosun-bar/in-use/\(command.name)"
             if shell == .fish {
                 return """
                 function \(command.name)
@@ -67,8 +67,8 @@ public struct ShellSetup: ShellLines {
         let names = commands.map(\.name).joined(separator: " and ")
         return """
         \(Self.begin)
-        # ClaudeBar → In use: new \(names) sessions start on the login chosen in ClaudeBar.
-        # Delete this block, or turn it off in ClaudeBar's Settings, to go back.
+        # TosunBar → In use: new \(names) sessions start on the login chosen in Tosun Bar.
+        # Delete this block, or turn it off in Tosun Bar's Settings, to go back.
         \(body.joined(separator: "\n"))
         \(Self.end)
 
@@ -108,7 +108,7 @@ public struct ShellSetup: ShellLines {
 }
 
 private extension String {
-    /// The text without ClaudeBar's block.
+    /// The text without Tosun Bar's block.
     func removingBlock() -> String {
         guard let start = range(of: ShellSetup.begin),
               let end = range(of: ShellSetup.end, range: start.upperBound..<endIndex) else { return self }

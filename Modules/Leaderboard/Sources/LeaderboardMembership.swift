@@ -24,7 +24,7 @@ public final class LeaderboardMembership {
     private var globeHintDismissed = false
     /// Where people on the board can find you, when you added it. Not verified.
     public private(set) var link: ProfileLink?
-    /// Whether ClaudeBar takes part at all: the tab, and uploads. Off is a
+    /// Whether Tosun Bar takes part at all: the tab, and uploads. Off is a
     /// pause, kept on this Mac only: the membership stays as it was.
     public private(set) var isOn = true
     /// Days the server refused, each alone, with why: sent again with each

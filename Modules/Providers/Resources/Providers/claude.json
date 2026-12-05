@@ -42,7 +42,7 @@
           "environment": {
             "unset": ["CLAUDE_CODE_OAUTH_TOKEN"],
             "set": {
-              "CLAUDEBAR_PROBE": "1"
+              "TOSUN_BAR_PROBE": "1"
             }
           },
           "readyWhen": [
@@ -61,8 +61,8 @@
             "Yes, I trust this folder": "\r"
           },
           "session": {
-            "id": { "stable": "ClaudeBar Probe" },
-            "create": ["--session-id", "{{id}}", "--name", "ClaudeBar Probe"],
+            "id": { "stable": "Tosun Bar Probe" },
+            "create": ["--session-id", "{{id}}", "--name", "Tosun Bar Probe"],
             "resume": ["--resume", "{{id}}"],
             "resumeOn": ["already in use"],
             "recreateOn": ["no conversation found", "no session found"],
@@ -110,7 +110,7 @@
           "environment": {
             "unset": ["CLAUDE_CODE_OAUTH_TOKEN"],
             "set": {
-              "CLAUDEBAR_PROBE": "1"
+              "TOSUN_BAR_PROBE": "1"
             }
           },
           "screen": "rendered",
@@ -122,8 +122,8 @@
             "Yes, I trust this folder": "\r"
           },
           "session": {
-            "id": { "stable": "ClaudeBar Probe" },
-            "create": ["--session-id", "{{id}}", "--name", "ClaudeBar Probe"],
+            "id": { "stable": "Tosun Bar Probe" },
+            "create": ["--session-id", "{{id}}", "--name", "Tosun Bar Probe"],
             "resume": ["--resume", "{{id}}"],
             "resumeOn": ["already in use"],
             "recreateOn": ["no conversation found", "no session found"],
@@ -367,7 +367,7 @@
     {
       "kind": "apiCredits",
       "label": "API credits",
-      "summary": "The monthly API credit of the plan's Console organization, as the Console reports it, read from a CLIProxyAPI gateway's /v1/claude/credits",
+      "summary": "The monthly API credit of the plan's Console organization, as the Console reports it, read from tosun-gateway's /v1/claude/credits",
       "companion": true,
       "credential": { "jsonFile": { "path": "{{setting.gatewayKeyFile}}", "token": "$.api_key" } },
       "fetch": {
@@ -386,13 +386,13 @@
       },
       "errors": {
         "http.401": { "sessionExpired": "The gateway refused the key in the gateway key file." },
-        "http.404": { "executionFailed": "The gateway has no /v1/claude/credits: it needs the tanguc/CLIProxyAPI build." }
+        "http.404": { "executionFailed": "The gateway has no /v1/claude/credits: it needs the tanguc/tosun-gateway build." }
       }
     }
   ],
   "setup": {
     "title": "See your session and weekly limits",
-    "text": "ClaudeBar reads your plan's limits through Claude Code. Install it and sign in once; Claude Desktop keeps working as it is.",
+    "text": "Tosun Bar reads your plan's limits through Claude Code. Install it and sign in once; Claude Desktop keeps working as it is.",
     "url": "https://claude.ai/code",
     "button": "Set up Claude Code"
   },
@@ -465,7 +465,7 @@
     },
     {
       "id": "gatewayURL",
-      "label": "CLIProxyAPI gateway",
+      "label": "tosun-gateway",
       "default": "http://127.0.0.1:8317",
       "for": ["apiCredits"],
       "kind": { "text": { "pattern": "^https?://.+[^/]$" } }
@@ -473,7 +473,7 @@
     {
       "id": "gatewayKeyFile",
       "label": "Gateway key file (JSON with the client key at $.api_key)",
-      "default": "~/.config/claudebar/cliproxy.json",
+      "default": "~/.config/tosun-bar/gateway.json",
       "for": ["apiCredits"],
       "kind": "path"
     }

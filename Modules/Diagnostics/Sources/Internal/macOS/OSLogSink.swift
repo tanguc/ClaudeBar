@@ -10,7 +10,7 @@ final class OSLogSink: LogSink {
     /// One `Logger` per category, made on its first line.
     private let loggers = Mutex<[String: Logger]>([:])
 
-    init(subsystem: String = Bundle.main.bundleIdentifier ?? "com.tddworks.ClaudeBar") {
+    init(subsystem: String = Bundle.main.bundleIdentifier ?? "com.tanguc.tosun-bar") {
         self.subsystem = subsystem
     }
 

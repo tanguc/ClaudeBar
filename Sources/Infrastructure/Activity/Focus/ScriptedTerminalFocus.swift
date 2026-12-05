@@ -28,7 +28,7 @@ public struct ScriptedTerminalFocus: TerminalFocus {
     }
 
     /// AppleScript and `tmux` block; they run one at a time, off the main thread.
-    private static let queue = DispatchQueue(label: "ClaudeBar.TerminalFocus")
+    private static let queue = DispatchQueue(label: "TosunBar.TerminalFocus")
 
     /// Selects the pane, then the tab or terminal; true when a script found
     /// it and brought the app forward itself.
@@ -74,7 +74,7 @@ public struct ScriptedTerminalFocus: TerminalFocus {
 
     private static func selectTmuxPane(_ tmux: TerminalScripts.Tmux) {
         guard let tmuxPath else {
-            AppLog.ui.info("tmux isn't installed where ClaudeBar looks; bringing the terminal forward without its pane")
+            AppLog.ui.info("tmux isn't installed where Tosun Bar looks; bringing the terminal forward without its pane")
             return
         }
         runTmux(tmuxPath, tmux.selectWindow)

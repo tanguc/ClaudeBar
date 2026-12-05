@@ -24,7 +24,7 @@ public struct SessionEvent: Sendable, Equatable, Codable {
     public let message: String?
 
     /// The Claude Code process the event came from, when the hook said.
-    /// Lets ClaudeBar notice a session whose process died without a `SessionEnd`.
+    /// Lets Tosun Bar notice a session whose process died without a `SessionEnd`.
     public let processId: Int?
 
     /// The transcript the session writes to (`transcript_path`), when the hook said.
@@ -82,11 +82,11 @@ public struct SessionEvent: Sendable, Equatable, Codable {
         )
     }
 
-    /// Whether this event must be ignored as ClaudeBar's own background probe traffic.
+    /// Whether this event must be ignored as Tosun Bar's own background probe traffic.
     ///
-    /// ClaudeBar refreshes quotas by spawning `claude /usage` in
-    /// `<AppSupport>/ClaudeBar/Probe`. Claude Code fires SessionStart/SessionEnd
-    /// hooks for that run, which loop back into ClaudeBar's own hook server. These
+    /// Tosun Bar refreshes quotas by spawning `claude /usage` in
+    /// `<AppSupport>/TosunBar/Probe`. Claude Code fires SessionStart/SessionEnd
+    /// hooks for that run, which loop back into Tosun Bar's own hook server. These
     /// events must be ignored so routine background polling doesn't pollute the
     /// recent-sessions list or fire "Claude Code Finished: Probe" notifications.
     ///
@@ -96,14 +96,14 @@ public struct SessionEvent: Sendable, Equatable, Codable {
     /// CLI update; an event that can't say where it ran is indistinguishable
     /// from probe noise and couldn't name a project anyway, so it is dropped.
     /// (The primary defense is upstream of this filter: probe sessions are
-    /// spawned with `CLAUDEBAR_PROBE=1` and the installed hook command exits
+    /// spawned with `TOSUN_BAR_PROBE=1` and the installed hook command exits
     /// before POSTing when it sees it.)
-    public var isClaudeBarProbe: Bool {
+    public var isTosunBarProbe: Bool {
         guard !cwd.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return true
         }
         let components = ((cwd as NSString).standardizingPath as NSString).pathComponents
-        return Array(components.suffix(2)) == ["ClaudeBar", "Probe"]
+        return Array(components.suffix(2)) == ["TosunBar", "Probe"]
     }
 
     /// The types of hook events from Claude Code
@@ -122,11 +122,11 @@ public struct SessionEvent: Sendable, Equatable, Codable {
         /// real activity instead of sticking on the end-of-turn `Stop`.
         case userPromptSubmit = "UserPromptSubmit"
         /// Fires when Claude Code needs the user, most importantly a
-        /// permission prompt. ClaudeBar no longer installs it and leaves a
+        /// permission prompt. Tosun Bar no longer installs it and leaves a
         /// session as it is when one arrives: nothing says when the prompt
         /// is answered.
         case notification = "Notification"
-        /// Claude calls a tool. ClaudeBar hears it for a question
+        /// Claude calls a tool. Tosun Bar hears it for a question
         /// (`AskUserQuestion`) only: Claude waits on the person until it is answered.
         case preToolUse = "PreToolUse"
         /// A tool has finished: for a question, the person has answered.

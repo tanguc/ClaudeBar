@@ -44,7 +44,7 @@ Use `@State` to own `@Observable` objects in views:
 
 ```swift
 @main
-struct ClaudeBarApp: App {
+struct TosunBarApp: App {
     @State private var monitor: QuotaMonitor   // built in init(), the composition root
 
     var body: some Scene {

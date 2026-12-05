@@ -55,7 +55,7 @@ struct FallbackSigningKeyStoreTests {
         let suite = UUID().uuidString
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
-        defaults.set(Data([1, 2, 3]).base64EncodedString(), forKey: "com.claudebar.credentials.leaderboard-signing-key")
+        defaults.set(Data([1, 2, 3]).base64EncodedString(), forKey: "com.tanguc.tosun-bar.credentials.leaderboard-signing-key")
 
         #expect(DefaultsSigningKeyStore(defaults: defaults).load() == Data([1, 2, 3]))
     }

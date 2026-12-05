@@ -11,7 +11,7 @@ import WinSDK
 /// made `CredentialManager.oneAtATime`, with the provider logins' store: a
 /// key saved while a login is refreshed must not be lost.
 struct CredentialManagerSigningKeyStore: SigningKeyStore {
-    var target = "com.tddworks.claudebar/leaderboard-signing-key"
+    var target = "com.tanguc.tosun-bar/leaderboard-signing-key"
 
     func load() -> Data? {
         var credential: PCREDENTIALW?

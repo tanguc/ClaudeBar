@@ -1,10 +1,10 @@
 import ProjectDescription
 
 let project = Project(
-    name: "ClaudeBar",
+    name: "TosunBar",
     options: .options(
         // Every scheme is declared in ../Workspace.swift; an automatic one for the app target
-        // would duplicate the workspace's ClaudeBar scheme.
+        // would duplicate the workspace's TosunBar scheme.
         automaticSchemesOptions: .disabled,
         defaultKnownRegions: ["en"],
         developmentRegion: "en"
@@ -29,7 +29,7 @@ let project = Project(
             name: "Domain",
             destinations: .macOS,
             product: .staticFramework,
-            bundleId: "com.tddworks.claudebar.domain",
+            bundleId: "com.tanguc.tosun-bar.domain",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Sources/Domain/**"],
             dependencies: [
@@ -52,7 +52,7 @@ let project = Project(
             name: "Infrastructure",
             destinations: .macOS,
             product: .staticFramework,
-            bundleId: "com.tddworks.claudebar.infrastructure",
+            bundleId: "com.tanguc.tosun-bar.infrastructure",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Sources/Infrastructure/**"],
             dependencies: [
@@ -73,10 +73,10 @@ let project = Project(
 
         // MARK: - Main Application
         .target(
-            name: "ClaudeBar",
+            name: "TosunBar",
             destinations: .macOS,
             product: .app,
-            bundleId: "com.tddworks.claudebar",
+            bundleId: "com.tanguc.tosun-bar",
             deploymentTargets: .macOS("15.0"),
             infoPlist: .file(path: "../Sources/App/Info.plist"),
             sources: ["../Sources/App/**"],
@@ -102,7 +102,7 @@ let project = Project(
                     "ENABLE_PREVIEWS": "YES",
                     "CODE_SIGN_IDENTITY": "-",
                     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-                    "PRODUCT_BUNDLE_IDENTIFIER": "com.tddworks.claudebar",
+                    "PRODUCT_BUNDLE_IDENTIFIER": "com.tanguc.tosun-bar",
                 ],
                 debug: [
                     "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG",
@@ -110,7 +110,7 @@ let project = Project(
                     // bundle ID: Sparkle's installer watches only the first
                     // running app with it, so a running debug build can break
                     // the installed app's update handshake (issue #450).
-                    "PRODUCT_BUNDLE_IDENTIFIER": "com.tddworks.claudebar.debug",
+                    "PRODUCT_BUNDLE_IDENTIFIER": "com.tanguc.tosun-bar.debug",
                 ],
                 release: [:]
             )
@@ -121,7 +121,7 @@ let project = Project(
             name: "DomainTests",
             destinations: .macOS,
             product: .unitTests,
-            bundleId: "com.tddworks.claudebar.domain-tests",
+            bundleId: "com.tanguc.tosun-bar.domain-tests",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Tests/DomainTests/**"],
             dependencies: [
@@ -147,7 +147,7 @@ let project = Project(
             name: "InfrastructureTests",
             destinations: .macOS,
             product: .unitTests,
-            bundleId: "com.tddworks.claudebar.infrastructure-tests",
+            bundleId: "com.tanguc.tosun-bar.infrastructure-tests",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Tests/InfrastructureTests/**"],
             dependencies: [
@@ -176,11 +176,11 @@ let project = Project(
             name: "AppTests",
             destinations: .macOS,
             product: .unitTests,
-            bundleId: "com.tddworks.claudebar.app-tests",
+            bundleId: "com.tanguc.tosun-bar.app-tests",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Tests/AppTests/**"],
             dependencies: [
-                .target(name: "ClaudeBar"),
+                .target(name: "TosunBar"),
                 .target(name: "Domain"),
                 .target(name: "Infrastructure"),
             ]
@@ -191,7 +191,7 @@ let project = Project(
             name: "AcceptanceTests",
             destinations: .macOS,
             product: .unitTests,
-            bundleId: "com.tddworks.claudebar.acceptance-tests",
+            bundleId: "com.tanguc.tosun-bar.acceptance-tests",
             deploymentTargets: .macOS("15.0"),
             sources: ["../Tests/AcceptanceTests/**"],
             dependencies: [
@@ -214,6 +214,6 @@ let project = Project(
             )
         ),
     ]
-    // The ClaudeBar scheme and the modules' schemes are in ../Workspace.swift: they also run
-    // tests from the ClaudeBarKit project, which a project's own scheme can't reference.
+    // The TosunBar scheme and the modules' schemes are in ../Workspace.swift: they also run
+    // tests from the TosunBarKit project, which a project's own scheme can't reference.
 )

@@ -61,13 +61,13 @@ struct TerminalContract {
         #if os(Windows)
         try script(named: "terminal-cli.cmd", """
         @echo off\r
-        echo TERM=%TERM% COLORTERM=%COLORTERM% PROBE=%CLAUDEBAR_PROBE%\r
+        echo TERM=%TERM% COLORTERM=%COLORTERM% PROBE=%TOSUN_BAR_PROBE%\r
 
         """)
         #else
         try script(named: "terminal-cli.sh", """
         #!/bin/sh
-        printf 'TERM=%s COLORTERM=%s PROBE=%s\\n' "$TERM" "$COLORTERM" "$CLAUDEBAR_PROBE"
+        printf 'TERM=%s COLORTERM=%s PROBE=%s\\n' "$TERM" "$COLORTERM" "$TOSUN_BAR_PROBE"
 
         """)
         #endif
@@ -119,7 +119,7 @@ struct TerminalContract {
         defer { try? FileManager.default.removeItem(at: folder) }
         // The app's own TERM is removed, so the terminal's default shows,
         // whatever the machine running the tests has set.
-        let change = ProcessEnvironment(unset: ["TERM"], set: ["COLORTERM": "24bit", "CLAUDEBAR_PROBE": "1"])
+        let change = ProcessEnvironment(unset: ["TERM"], set: ["COLORTERM": "24bit", "TOSUN_BAR_PROBE": "1"])
         let result = try await executor(change).execute(
             binary: try sayingTerminal(), args: [], input: "", timeout: 20,
             workingDirectory: nil, autoResponses: [:]
@@ -130,9 +130,9 @@ struct TerminalContract {
 
     @Test
     func `should say a CLI that isn't installed is not found`() async throws {
-        await #expect(throws: UsageError.cliNotFound("claudebar-missing-cli")) {
+        await #expect(throws: UsageError.cliNotFound("tosun-bar-missing-cli")) {
             try await executor().execute(
-                binary: "claudebar-missing-cli", args: [], input: "", timeout: 5,
+                binary: "tosun-bar-missing-cli", args: [], input: "", timeout: 5,
                 workingDirectory: nil, autoResponses: [:]
             )
         }

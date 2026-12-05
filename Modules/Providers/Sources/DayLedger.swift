@@ -67,11 +67,11 @@ public protocol LedgerStore: Sendable {
     func save(_ page: LedgerPage, for key: String)
 }
 
-/// `~/.claudebar/usage-history/<login>.json` — a few hundred bytes a day.
+/// `~/.tosun-bar/usage-history/<login>.json` — a few hundred bytes a day.
 struct FileLedgerStore: LedgerStore {
     let directory: URL
 
-    init(directory: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claudebar/usage-history")) {
+    init(directory: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".tosun-bar/usage-history")) {
         self.directory = directory
     }
 

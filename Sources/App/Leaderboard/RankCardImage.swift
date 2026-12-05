@@ -93,7 +93,7 @@ struct RankCardImage: View {
     private var brand: some View {
         HStack(spacing: 6) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 22, height: 22)
-            Text("ClaudeBar Leaderboard").font(theme.font(size: 13, weight: .heavy)).lineLimit(1).fixedSize()
+            Text("Tosun Bar Leaderboard").font(theme.font(size: 13, weight: .heavy)).lineLimit(1).fixedSize()
         }
     }
 

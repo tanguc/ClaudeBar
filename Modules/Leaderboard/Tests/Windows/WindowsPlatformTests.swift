@@ -8,7 +8,7 @@ import Testing
 @Suite
 struct WindowsPlatformTests {
     /// A credential of its own, so a test never touches a member's key.
-    private let store = CredentialManagerSigningKeyStore(target: "com.tddworks.claudebar/test-\(UUID().uuidString)")
+    private let store = CredentialManagerSigningKeyStore(target: "com.tanguc.tosun-bar/test-\(UUID().uuidString)")
 
     @Test func `should keep a key in Credential Manager, where another store reads it, until it is deleted`() {
         defer { store.delete() }

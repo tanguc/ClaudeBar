@@ -4,9 +4,9 @@ import Testing
 
 @testable import DataSources
 
-/// Reads the architecture slices of the binaries ClaudeBar resolves and runs
+/// Reads the architecture slices of the binaries Tosun Bar resolves and runs
 /// (issue #251): an Intel-only CLI runs under Rosetta and macOS names
-/// ClaudeBar in its "apps for Intel processors" warning.
+/// Tosun Bar in its "apps for Intel processors" warning.
 @Suite
 struct MachOSliceReaderTests {
 
@@ -78,7 +78,7 @@ struct MachOSliceReaderTests {
 
     @Test
     func `should admit it can't tell for a file that isn't there`() {
-        #expect(MachOSliceReader.architectures(atPath: "/bin/claudebar-not-a-real-binary") == nil)
+        #expect(MachOSliceReader.architectures(atPath: "/bin/tosun-bar-not-a-real-binary") == nil)
     }
 
     @Test
@@ -92,7 +92,7 @@ struct MachOSliceReaderTests {
 
     private static func withFile(_ data: Data, _ body: (String) -> Void) throws {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("claudebar-macho-\(UUID().uuidString)")
+            .appendingPathComponent("tosun-bar-macho-\(UUID().uuidString)")
         try data.write(to: url)
         defer { try? FileManager.default.removeItem(at: url) }
         body(url.path)

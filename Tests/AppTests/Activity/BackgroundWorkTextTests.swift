@@ -1,7 +1,7 @@
 import Testing
 import Foundation
 import Domain
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// What a row says a session left running in the background.
 @Suite

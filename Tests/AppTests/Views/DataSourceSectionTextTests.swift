@@ -4,7 +4,7 @@ import Foundation
 import Infrastructure
 import Providers
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// The words of Settings' Data source section, from a definition — so a
 /// provider that is data needs no card of its own.
@@ -45,9 +45,9 @@ struct DataSourceSectionTextTests {
     }
 
     @Test
-    func `should say in one sentence what ClaudeBar tries when a data source is unavailable`() throws {
-        #expect(DataSourceSectionText(definition: try claude()).fallback(for: "api") == "If API is unavailable, ClaudeBar tries CLI.")
-        #expect(DataSourceSectionText(definition: try codex()).fallback(for: "rpc") == "If RPC is unavailable, ClaudeBar tries Terminal.")
+    func `should say in one sentence what Tosun Bar tries when a data source is unavailable`() throws {
+        #expect(DataSourceSectionText(definition: try claude()).fallback(for: "api") == "If API is unavailable, Tosun Bar tries CLI.")
+        #expect(DataSourceSectionText(definition: try codex()).fallback(for: "rpc") == "If RPC is unavailable, Tosun Bar tries Terminal.")
         #expect(DataSourceSectionText(definition: try codex()).fallback(for: "api") == nil)
     }
 

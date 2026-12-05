@@ -2,7 +2,7 @@ import DataSources
 import Diagnostics
 import Foundation
 
-/// *Extensions* — `~/.claudebar/extensions/<id>/manifest.json`, read as
+/// *Extensions* — `~/.tosun-bar/extensions/<id>/manifest.json`, read as
 /// definitions of origin *Extension* (docs/features/providers/extensions/design.md). The person's file
 /// stays as it is: each section a definition can read becomes a data source,
 /// and they answer together, as sections always did.
@@ -13,9 +13,9 @@ import Foundation
 /// | `healthCheck` | a request; its failure shows as fetch health |
 /// | `dailyUsage`, `metricsRow`, `statusBanner` | retired, and logged |
 public enum Extensions {
-    /// `~/.claudebar/extensions`.
+    /// `~/.tosun-bar/extensions`.
     public static var folder: URL {
-        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claudebar/extensions", isDirectory: true)
+        FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".tosun-bar/extensions", isDirectory: true)
     }
 
     /// Every extension in `root` that reads as a definition. One that doesn't
@@ -124,12 +124,12 @@ public enum Extensions {
 
         var isSecret: Bool { type == "secret" }
 
-        /// `apiKey` → `CLAUDEBAR_API_KEY`, `base-url` → `CLAUDEBAR_BASE_URL`: the
+        /// `apiKey` → `TOSUN_BAR_API_KEY`, `base-url` → `TOSUN_BAR_BASE_URL`: the
         /// names extension scripts read.
         var variable: String {
             let snake = id.replacingOccurrences(of: "-", with: "_")
                 .replacingOccurrences(of: "([a-z])([A-Z])", with: "$1_$2", options: .regularExpression)
-            return "CLAUDEBAR_" + snake.uppercased()
+            return "TOSUN_BAR_" + snake.uppercased()
         }
 
         var setting: Setting {

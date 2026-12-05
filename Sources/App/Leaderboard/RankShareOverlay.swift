@@ -101,7 +101,7 @@ struct RankShareOverlay: View {
             actionButton(copied ? "Copied" : "Copy image", systemImage: copied ? "checkmark" : "doc.on.doc", primary: true) { copy() }
             actionButton("Save…", systemImage: "square.and.arrow.down", primary: false) { save() }
             if let png = image.png(), let rendered = NSImage(data: png) {
-                ShareLink(item: Image(nsImage: rendered), preview: SharePreview("My ClaudeBar rank", image: Image(nsImage: rendered))) {
+                ShareLink(item: Image(nsImage: rendered), preview: SharePreview("My Tosun Bar rank", image: Image(nsImage: rendered))) {
                     actionLabel("Share…", systemImage: "square.and.arrow.up", primary: false)
                 }
                 .buttonStyle(.plain)
@@ -141,7 +141,7 @@ struct RankShareOverlay: View {
         guard let png = image.png() else { return }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.png]
-        panel.nameFieldStringValue = "claudebar-rank-\(card.period.rawValue).png"
+        panel.nameFieldStringValue = "tosun-bar-rank-\(card.period.rawValue).png"
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {

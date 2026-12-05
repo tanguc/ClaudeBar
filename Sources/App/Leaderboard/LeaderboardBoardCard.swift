@@ -19,7 +19,7 @@ struct LeaderboardBoardCard: View {
     var isLoading = false
     @Binding var period: BoardPeriod
     @Binding var provider: String?
-    /// The providers you share, with the names ClaudeBar shows for them.
+    /// The providers you share, with the names Tosun Bar shows for them.
     let sharedProviders: [(id: String, name: String)]
 
     @Environment(\.appTheme) private var theme

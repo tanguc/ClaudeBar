@@ -23,7 +23,7 @@ public final class Notifications: AlertDestination, @unchecked Sendable {
         self.alertSender = alertSender
     }
 
-    /// Asks macOS to let ClaudeBar show notifications.
+    /// Asks macOS to let Tosun Bar show notifications.
     public func requestPermission() async -> Bool {
         AppLog.notifications.debug("Requesting alert permission...")
         let granted = await alertSender.requestPermission()

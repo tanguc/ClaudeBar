@@ -1,5 +1,5 @@
 import Testing
-@testable import ClaudeBar
+@testable import TosunBar
 
 @Suite @MainActor
 struct CodexAccountIconTests {

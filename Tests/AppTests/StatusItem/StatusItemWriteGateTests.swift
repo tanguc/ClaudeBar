@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ClaudeBar
+@testable import TosunBar
 
 /// `StatusItemWriteGate` coalesces writes into the menu bar's status item:
 /// at most one actual write per minimum interval, with a guaranteed trailing

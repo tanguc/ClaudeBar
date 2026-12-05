@@ -76,25 +76,25 @@ struct SessionEventTests {
     }
 
     @Test
-    func `should count an event from ClaudeBar's own working folder as ClaudeBar's own run`() {
+    func `should count an event from Tosun Bar's own working folder as Tosun Bar's own run`() {
         let event = SessionEvent(
             sessionId: "probe-1",
             eventName: .sessionEnd,
-            cwd: "/Users/test/Library/Application Support/ClaudeBar/Probe"
+            cwd: "/Users/test/Library/Application Support/TosunBar/Probe"
         )
 
-        #expect(event.isClaudeBarProbe)
+        #expect(event.isTosunBarProbe)
     }
 
     @Test
-    func `should count an event from ClaudeBar's own working folder as its own run even with a trailing slash`() {
+    func `should count an event from Tosun Bar's own working folder as its own run even with a trailing slash`() {
         let event = SessionEvent(
             sessionId: "probe-2",
             eventName: .sessionStart,
-            cwd: "/Users/test/Library/Application Support/ClaudeBar/Probe/"
+            cwd: "/Users/test/Library/Application Support/TosunBar/Probe/"
         )
 
-        #expect(event.isClaudeBarProbe)
+        #expect(event.isTosunBarProbe)
     }
 
     @Test
@@ -105,7 +105,7 @@ struct SessionEventTests {
             cwd: "/Users/test/code/my-project"
         )
 
-        #expect(!event.isClaudeBarProbe)
+        #expect(!event.isTosunBarProbe)
     }
 
     @Test
@@ -116,11 +116,11 @@ struct SessionEventTests {
             cwd: "/Users/test/code/Probe"
         )
 
-        #expect(!event.isClaudeBarProbe)
+        #expect(!event.isTosunBarProbe)
     }
 
     @Test
-    func `should count an event with no folder as ClaudeBar's own run (#222)`() {
+    func `should count an event with no folder as Tosun Bar's own run (#222)`() {
         // The probe's hook payloads can arrive with cwd missing or reshaped by
         // a CLI update; without it the suffix filter let the probe leak back
         // in as a "Claude Code Started/Finished" pair (#222).
@@ -130,18 +130,18 @@ struct SessionEventTests {
             cwd: ""
         )
 
-        #expect(event.isClaudeBarProbe)
+        #expect(event.isTosunBarProbe)
     }
 
     @Test
-    func `should count an event with a blank folder as ClaudeBar's own run`() {
+    func `should count an event with a blank folder as Tosun Bar's own run`() {
         let event = SessionEvent(
             sessionId: "no-cwd-2",
             eventName: .sessionEnd,
             cwd: "   "
         )
 
-        #expect(event.isClaudeBarProbe)
+        #expect(event.isTosunBarProbe)
     }
 
     @Test

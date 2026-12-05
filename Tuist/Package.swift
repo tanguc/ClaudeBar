@@ -18,15 +18,15 @@ let packageSettings = PackageSettings(
         "IssueReportingPackageSupport": ["SWIFT_PACKAGE_NAME": "xctest-dynamic-overlay"],
         "SwiftTerm": ["EXCLUDED_SOURCE_FILE_NAMES": "Shaders.metal"],
     ],
-    // The modules' tests live in the root package (ClaudeBarKit); keep them in `tuist test`.
+    // The modules' tests live in the root package (TosunBarKit); keep them in `tuist test`.
     includeLocalPackageTestTargets: true
 )
 #endif
 
 let package = Package(
-    name: "ClaudeBar",
+    name: "TosunBar",
     dependencies: [
-        // ClaudeBarKit, the modules (../Package.swift, MODULAR_DESIGN §10). The packages below
+        // TosunBarKit, the modules (../Package.swift, MODULAR_DESIGN §10). The packages below
         // are the app's and the layers' own; the modules declare theirs in ../Package.swift.
         .package(path: ".."),
         .package(url: "https://github.com/Kolos65/Mockable.git", from: "0.5.0"),

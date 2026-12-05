@@ -12,11 +12,11 @@ public struct PortFile: Sendable {
         self.path = path
     }
 
-    /// `~/.claude/claudebar-hook-port` — read by the hook scripts.
-    public static var hooks: PortFile { inHome(".claude/claudebar-hook-port") }
+    /// `~/.claude/tosun-bar-hook-port` — read by the hook scripts.
+    public static var hooks: PortFile { inHome(".claude/tosun-bar-hook-port") }
 
-    /// `~/.claudebar/api-port` — read by a launcher and the Local API pane.
-    public static var localAPI: PortFile { inHome(".claudebar/api-port") }
+    /// `~/.tosun-bar/api-port` — read by a launcher and the Local API pane.
+    public static var localAPI: PortFile { inHome(".tosun-bar/api-port") }
 
     private static func inHome(_ relative: String) -> PortFile {
         PortFile(path: FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(relative).path)
