@@ -42,7 +42,7 @@
               "request": "initialize",
               "params": {
                 "clientInfo": {
-                  "name": "claudebar",
+                  "name": "tosun-bar",
                   "version": "1.0.0"
                 }
               }

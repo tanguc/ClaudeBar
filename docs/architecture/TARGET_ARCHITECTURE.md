@@ -153,7 +153,7 @@ example of a definition; the file itself is the truth.
         "cli": "codex", "args": ["-s", "read-only", "-a", "never", "app-server"],
         "workingDirectory": "probe",
         "handshake": [
-          { "request": "initialize", "params": { "clientInfo": { "name": "claudebar", "version": "1.0.0" } } },
+          { "request": "initialize", "params": { "clientInfo": { "name": "tosun-bar", "version": "1.0.0" } } },
           { "notify": "initialized" } ],
         "call": "account/rateLimits/read" } },
       "mapping": { "json": {
